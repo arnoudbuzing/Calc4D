@@ -1,0 +1,489 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     16667,        479]
+NotebookOptionsPosition[     15489,        453]
+NotebookOutlinePosition[     15889,        469]
+CellTagsIndexPosition[     15846,        466]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "\[HorizontalLine]\[HorizontalLine]", " ", "Validation", " ", "Suite", " ",
+     "for", " ", "Calc4D", " ", "\[HorizontalLine]\[HorizontalLine]"}], 
+   "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{
+   "1.", " ", "$M", " ", "satisfies", " ", "the", " ", "isometric", " ", 
+    "projection", " ", "property"}], "*)"}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{"$M", "=", 
+     RowBox[{"N", "[", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"-", "1"}], ",", 
+           RowBox[{"-", "1"}], ",", 
+           RowBox[{"-", "1"}]}], "}"}], "/", 
+         RowBox[{"Sqrt", "[", "3", "]"}]}], ",", 
+        RowBox[{"{", 
+         RowBox[{"1", ",", "0", ",", "0"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0", ",", "1", ",", "0"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0", ",", "0", ",", "1"}], "}"}]}], "}"}], "]"}]}], ";"}], "\n", 
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<1. $M satisfies M^T M = (1/3)(3I+J): \>\"", ",", 
+     RowBox[{
+      RowBox[{"Chop", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"Transpose", "[", "$M", "]"}], ".", "$M"}], "-", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"1", "/", "3"}], ")"}], 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{"4", ",", "1", ",", "1"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"1", ",", "4", ",", "1"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"1", ",", "1", ",", "4"}], "}"}]}], "}"}]}]}], "]"}], "===", 
+      RowBox[{"ConstantArray", "[", 
+       RowBox[{"0", ",", 
+        RowBox[{"{", 
+         RowBox[{"3", ",", "3"}], "}"}]}], "]"}]}]}], "]"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"2.", " ", "SO", 
+     RowBox[{"(", "4", ")"}], " ", "rotation", " ", "matrix", " ", 
+     "properties"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"R", "=", 
+     RowBox[{
+      RowBox[{"RotationMatrix", "[", 
+       RowBox[{
+        RowBox[{"Pi", "/", "4"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"1.", ",", "0.", ",", "0.", ",", "0."}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"0.", ",", "1.", ",", "0.", ",", "0."}], "}"}]}], "}"}]}], 
+       "]"}], ".", 
+      RowBox[{"RotationMatrix", "[", 
+       RowBox[{
+        RowBox[{"Pi", "/", "3"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"1.", ",", "0.", ",", "0.", ",", "0."}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"0.", ",", "0.", ",", "1.", ",", "0."}], "}"}]}], "}"}]}], 
+       "]"}]}]}], ";"}], "\n", 
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<2a. R is orthogonal (R^T R = I): \>\"", ",", 
+     RowBox[{
+      RowBox[{"Chop", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"Transpose", "[", "R", "]"}], ".", "R"}], "-", 
+        RowBox[{"IdentityMatrix", "[", "4", "]"}]}], "]"}], "===", 
+      RowBox[{"ConstantArray", "[", 
+       RowBox[{"0", ",", 
+        RowBox[{"{", 
+         RowBox[{"4", ",", "4"}], "}"}]}], "]"}]}]}], "]"}], "\n", 
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<2b. Det(R) = 1 (orientation-preserving): \>\"", ",", 
+     RowBox[{
+      RowBox[{"Chop", "[", 
+       RowBox[{
+        RowBox[{"Det", "[", "R", "]"}], "-", "1"}], "]"}], "===", "0"}]}], 
+    "]"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "3.", " ", "Reproducibility", " ", "of", " ", "key", " ", "numerical", " ",
+      "values"}], "*)"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"Area", " ", "under", " ", "parametric", " ", 
+     RowBox[{"curve", ":", 
+      RowBox[{"3", "/", "8"}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"x", "[", "t_", "]"}], ":=", "t"}], ";", 
+    RowBox[{
+     RowBox[{"y", "[", "t_", "]"}], ":=", 
+     RowBox[{"t", "^", "2"}]}], ";", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"t1", ",", "t2"}], "}"}], "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "1"}], "/", "2"}], ",", "1"}], "}"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"A", "=", 
+     RowBox[{"Integrate", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"y", "[", "t", "]"}], " ", 
+        RowBox[{
+         RowBox[{"x", "'"}], "[", "t", "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"t", ",", "t1", ",", "t2"}], "}"}]}], "]"}]}], ";"}], "\n", 
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<3a. Area under curve = 3/8: \>\"", ",", 
+     RowBox[{"A", "===", 
+      RowBox[{"3", "/", "8"}]}]}], "]"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"Arc", " ", "length", " ", "of", " ", 
+     RowBox[{"helix", ":", 
+      RowBox[{"2", " ", 
+       RowBox[{"Sqrt", "[", "2", "]"}], " ", "Pi"}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"x", "[", "t_", "]"}], ":=", 
+     RowBox[{"Cos", "[", "t", "]"}]}], ";", 
+    RowBox[{
+     RowBox[{"y", "[", "t_", "]"}], ":=", 
+     RowBox[{"Sin", "[", "t", "]"}]}], ";", 
+    RowBox[{
+     RowBox[{"z", "[", "t_", "]"}], ":=", "t"}], ";", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"t1", ",", "t2"}], "}"}], "=", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", 
+       RowBox[{"2", " ", "Pi"}]}], "}"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"arcLen", "=", 
+     RowBox[{"Integrate", "[", 
+      RowBox[{
+       RowBox[{"Sqrt", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{"x", "'"}], "[", "t", "]"}], "^", "2"}], "+", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"y", "'"}], "[", "t", "]"}], "^", "2"}], "+", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"z", "'"}], "[", "t", "]"}], "^", "2"}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"t", ",", "t1", ",", "t2"}], "}"}]}], "]"}]}], ";"}], "\n", 
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<3b. Arc length of helix = 2 Sqrt[2] Pi: \>\"", ",", 
+     RowBox[{"arcLen", "===", 
+      RowBox[{"2", " ", 
+       RowBox[{"Sqrt", "[", "2", "]"}], " ", "Pi"}]}]}], "]"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"Rullated", " ", "volume", " ", "of", " ", 
+     RowBox[{"helicoid", ":", 
+      RowBox[{"Pi", "^", "2"}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"u1", ",", "u2"}], "}"}], "=", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", 
+       RowBox[{"2", " ", "Pi"}]}], "}"}]}], ";", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"v1", ",", "v2"}], "}"}], "=", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", "1"}], "}"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Phi0", "[", 
+      RowBox[{"u_", ",", "v_"}], "]"}], ":=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"v", " ", 
+        RowBox[{"Cos", "[", "u", "]"}]}], ",", 
+       RowBox[{"v", " ", 
+        RowBox[{"Sin", "[", "u", "]"}]}], ",", "0"}], "}"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Phi", "[", 
+      RowBox[{"u_", ",", "v_"}], "]"}], ":=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"v", " ", 
+        RowBox[{"Cos", "[", "u", "]"}]}], ",", 
+       RowBox[{"v", " ", 
+        RowBox[{"Sin", "[", "u", "]"}]}], ",", "u"}], "}"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"rullatedVol", "=", 
+     RowBox[{"Integrate", "[", 
+      RowBox[{
+       RowBox[{"Norm", "[", 
+        RowBox[{"Cross", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"Phi", "[", 
+            RowBox[{"u", ",", "v"}], "]"}], "-", 
+           RowBox[{"Phi0", "[", 
+            RowBox[{"u", ",", "v"}], "]"}]}], ",", 
+          RowBox[{"Cross", "[", 
+           RowBox[{
+            RowBox[{"D", "[", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"s", " ", 
+                RowBox[{"Phi0", "[", 
+                 RowBox[{"u", ",", "v"}], "]"}]}], "+", 
+               RowBox[{
+                RowBox[{"(", 
+                 RowBox[{"1", "-", "s"}], ")"}], " ", 
+                RowBox[{"Phi", "[", 
+                 RowBox[{"u", ",", "v"}], "]"}]}]}], ",", "u"}], "]"}], ",", 
+            RowBox[{"D", "[", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"s", " ", 
+                RowBox[{"Phi0", "[", 
+                 RowBox[{"u", ",", "v"}], "]"}]}], "+", 
+               RowBox[{
+                RowBox[{"(", 
+                 RowBox[{"1", "-", "s"}], ")"}], " ", 
+                RowBox[{"Phi", "[", 
+                 RowBox[{"u", ",", "v"}], "]"}]}]}], ",", "v"}], "]"}]}], 
+           "]"}]}], "]"}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"u", ",", "u1", ",", "u2"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"v", ",", "v1", ",", "v2"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"s", ",", "0", ",", "1"}], "}"}]}], "]"}]}], ";"}], "\n", 
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<3c. Rullated volume of helicoid = Pi^2: \>\"", ",", 
+     RowBox[{"rullatedVol", "===", 
+      RowBox[{"Pi", "^", "2"}]}]}], "]"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"Surface", " ", "area", " ", "of", " ", 
+     RowBox[{"helicoid", ":", 
+      RowBox[{"Pi", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Sqrt", "[", "2", "]"}], "+", 
+         RowBox[{"ArcSinh", "[", "1", "]"}]}], ")"}], " ", "for", " ", "v", " ", 
+       RowBox[{"in", "[", 
+        RowBox[{"0", ",", "1"}], "]"}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Phiu", "[", 
+      RowBox[{"u_", ",", "v_"}], "]"}], ":=", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Derivative", "[", 
+        RowBox[{"1", ",", "0"}], "]"}], "[", "Phi", "]"}], "[", 
+      RowBox[{"u", ",", "v"}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Phiv", "[", 
+      RowBox[{"u_", ",", "v_"}], "]"}], ":=", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Derivative", "[", 
+        RowBox[{"0", ",", "1"}], "]"}], "[", "Phi", "]"}], "[", 
+      RowBox[{"u", ",", "v"}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Sarea", "=", 
+     RowBox[{"Integrate", "[", 
+      RowBox[{
+       RowBox[{"Norm", "[", 
+        RowBox[{"Cross", "[", 
+         RowBox[{
+          RowBox[{"Phiu", "[", 
+           RowBox[{"u", ",", "v"}], "]"}], ",", 
+          RowBox[{"Phiv", "[", 
+           RowBox[{"u", ",", "v"}], "]"}]}], "]"}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"u", ",", "u1", ",", "u2"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"v", ",", "v1", ",", "v2"}], "}"}]}], "]"}]}], ";"}], "\n", 
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<3d. Surface area of helicoid = Pi(Sqrt[2]+ArcSinh[1]): \>\"",
+      ",", 
+     RowBox[{
+      RowBox[{"Chop", "[", 
+       RowBox[{
+        RowBox[{"N", "[", "Sarea", "]"}], "-", 
+        RowBox[{"N", "[", 
+         RowBox[{"Pi", " ", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"Sqrt", "[", "2", "]"}], "+", 
+            RowBox[{"ArcSinh", "[", "1", "]"}]}], ")"}]}], "]"}]}], "]"}], "===",
+       "0"}]}], "]"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Contour", " ", 
+      RowBox[{"integral", ":", 
+       RowBox[{
+        RowBox[{"1", "/", "z"}], " ", "over", " ", "unit", " ", 
+        "circle"}]}]}], "=", 
+     RowBox[{"2", " ", "Pi", " ", "I"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<3e. ContourIntegrate[1/z, z in Circle[]] = 2 Pi I: \>\"", ",", 
+     RowBox[{
+      RowBox[{"ContourIntegrate", "[", 
+       RowBox[{
+        RowBox[{"1", "/", "z"}], ",", 
+        RowBox[{"z", "\[Element]", 
+         RowBox[{"Circle", "[", "]"}]}]}], "]"}], "===", 
+      RowBox[{"2", " ", "Pi", " ", "I"}]}]}], "]"}]}]}]], "Input",
+ CellChangeTimes->{{3.997136793963539*^9, 3.997136793963539*^9}},
+ CellLabel->
+  "In[133]:=",ExpressionUUID->"b29eae76-6c69-bb4c-92b3-6e22c424b9f5"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"1. $M satisfies M^T M = (1/3)(3I+J): \"\>", "\[InvisibleSpace]",
+    "True"}],
+  SequenceForm["1. $M satisfies M^T M = (1/3)(3I+J): ", True],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.9971368035227585`*^9},
+ CellLabel->
+  "During evaluation of \
+In[133]:=",ExpressionUUID->"e3559cd0-e4b3-d749-b04f-ecc451bcf85e"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"2a. R is orthogonal (R^T R = I): \"\>", "\[InvisibleSpace]", 
+   "True"}],
+  SequenceForm["2a. R is orthogonal (R^T R = I): ", True],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.9971368035252647`*^9},
+ CellLabel->
+  "During evaluation of \
+In[133]:=",ExpressionUUID->"1f3513c1-33ff-d34e-9fb5-bbe34f36d0e6"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"2b. Det(R) = 1 (orientation-preserving): \"\>", "\[InvisibleSpace]",
+    "True"}],
+  SequenceForm["2b. Det(R) = 1 (orientation-preserving): ", True],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.997136803526787*^9},
+ CellLabel->
+  "During evaluation of \
+In[133]:=",ExpressionUUID->"2ff44e15-8473-834c-b247-eb6b726afdea"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"3a. Area under curve = 3/8: \"\>", "\[InvisibleSpace]", 
+   "True"}],
+  SequenceForm["3a. Area under curve = 3/8: ", True],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.997136803527796*^9},
+ CellLabel->
+  "During evaluation of \
+In[133]:=",ExpressionUUID->"81f30de5-fa45-2244-914b-9b499b2cf851"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"3b. Arc length of helix = 2 Sqrt[2] Pi: \"\>", "\[InvisibleSpace]",
+    "True"}],
+  SequenceForm["3b. Arc length of helix = 2 Sqrt[2] Pi: ", True],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.9971368035287933`*^9},
+ CellLabel->
+  "During evaluation of \
+In[133]:=",ExpressionUUID->"87bda9d8-031f-de45-8ad1-1fe6fd7c6c98"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"3c. Rullated volume of helicoid = Pi^2: \"\>", "\[InvisibleSpace]",
+    "True"}],
+  SequenceForm["3c. Rullated volume of helicoid = Pi^2: ", True],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.9971368037566986`*^9},
+ CellLabel->
+  "During evaluation of \
+In[133]:=",ExpressionUUID->"3bea606a-f015-3f4c-810b-7ae769bea660"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"3d. Surface area of helicoid = Pi(Sqrt[2]+ArcSinh[1]): \"\>", "\[InvisibleSpace]",
+    "True"}],
+  SequenceForm[
+  "3d. Surface area of helicoid = Pi(Sqrt[2]+ArcSinh[1]): ", True],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.9971368039570026`*^9},
+ CellLabel->
+  "During evaluation of \
+In[133]:=",ExpressionUUID->"1d281226-ceae-8a4c-b17b-fc72d9e22455"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"3e. ContourIntegrate[1/z, z in Circle[]] = 2 Pi I: \"\>", "\[InvisibleSpace]",
+    "True"}],
+  SequenceForm["3e. ContourIntegrate[1/z, z in Circle[]] = 2 Pi I: ", True],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.9971368039580135`*^9},
+ CellLabel->
+  "During evaluation of \
+In[133]:=",ExpressionUUID->"d4edf84d-9394-094d-992e-91316648b071"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1141.2, 568.8},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+FrontEndVersion->"15.0 for Microsoft Windows (64-bit) (July 2, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"2f920de4-6e43-424f-9813-10f573a6c8e6"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 11822, 336, 713, "Input",ExpressionUUID->"b29eae76-6c69-bb4c-92b3-6e22c424b9f5"],
+Cell[CellGroupData[{
+Cell[12423, 362, 370, 9, 22, "Print",ExpressionUUID->"e3559cd0-e4b3-d749-b04f-ecc451bcf85e"],
+Cell[12796, 373, 362, 9, 22, "Print",ExpressionUUID->"1f3513c1-33ff-d34e-9fb5-bbe34f36d0e6"],
+Cell[13161, 384, 376, 9, 22, "Print",ExpressionUUID->"2ff44e15-8473-834c-b247-eb6b726afdea"],
+Cell[13540, 395, 350, 9, 22, "Print",ExpressionUUID->"81f30de5-fa45-2244-914b-9b499b2cf851"],
+Cell[13893, 406, 376, 9, 22, "Print",ExpressionUUID->"87bda9d8-031f-de45-8ad1-1fe6fd7c6c98"],
+Cell[14272, 417, 376, 9, 22, "Print",ExpressionUUID->"3bea606a-f015-3f4c-810b-7ae769bea660"],
+Cell[14651, 428, 409, 10, 22, "Print",ExpressionUUID->"1d281226-ceae-8a4c-b17b-fc72d9e22455"],
+Cell[15063, 440, 398, 9, 22, "Print",ExpressionUUID->"d4edf84d-9394-094d-992e-91316648b071"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+
