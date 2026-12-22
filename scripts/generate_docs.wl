@@ -92,11 +92,19 @@ makeOptionsTable[rows_List] := Cell[
   CellID -> nextID[]
 ];
 
-evalExamplePair[code_String] := Module[{heldExpr, heldList, lineBoxes, inBoxes, res, outBoxes},
+makeCleanInputBoxes[heldList_List] := Module[{lineBoxes, boxes},
+  lineBoxes = Block[
+    {Graphics3D, Graphics, Labeled, Row, RGBColor, GrayLevel, Hue, CMYKColor},
+    Map[Replace[#, HoldComplete[e_] :> MakeBoxes[e, StandardForm]] &, heldList]
+  ];
+  boxes = If[Length[lineBoxes] === 1, First[lineBoxes], RowBox[Riffle[lineBoxes, "\n"]]];
+  boxes /. s_String /; StringEndsQ[s, "`"] && StringMatchQ[s, NumberString ~~ "`"] :> StringDrop[s, -1]
+];
+
+evalExamplePair[code_String] := Module[{heldExpr, heldList, inBoxes, res, outBoxes},
   heldExpr = ToExpression[code, InputForm, HoldComplete];
   heldList = List @@ Map[HoldComplete, heldExpr];
-  lineBoxes = Map[Replace[#, HoldComplete[e_] :> MakeBoxes[e, StandardForm]] &, heldList];
-  inBoxes = If[Length[lineBoxes] === 1, First[lineBoxes], RowBox[Riffle[lineBoxes, "\n"]]];
+  inBoxes = makeCleanInputBoxes[heldList];
   res = Quiet[Last[Map[ReleaseHold, heldList]]];
   outBoxes = ToBoxes[res, StandardForm];
   Cell[
@@ -715,12 +723,11 @@ tutSection[title_String, body_List] := Cell[
 ];
 
 $tutLineNum = 0;
-tutExample[caption_, code_String] := Module[{heldExpr, heldList, lineBoxes, inBoxes, res, outBoxes},
+tutExample[caption_, code_String] := Module[{heldExpr, heldList, inBoxes, res, outBoxes},
   $tutLineNum += 1;
   heldExpr = ToExpression[code, InputForm, HoldComplete];
   heldList = List @@ Map[HoldComplete, heldExpr];
-  lineBoxes = Map[Replace[#, HoldComplete[e_] :> MakeBoxes[e, StandardForm]] &, heldList];
-  inBoxes = If[Length[lineBoxes] === 1, First[lineBoxes], RowBox[Riffle[lineBoxes, "\n"]]];
+  inBoxes = makeCleanInputBoxes[heldList];
   res = Quiet[Last[Map[ReleaseHold, heldList]]];
   outBoxes = ToBoxes[res, StandardForm];
   Sequence[

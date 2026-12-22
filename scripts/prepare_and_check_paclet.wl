@@ -224,14 +224,22 @@ ex3Out = SolidPlot4D[
   "RotationAngles" -> {0.3, 0.2, 0.45, 0.15, 0, 0}
 ];
 
+cleanInputBoxes[held_] := Module[{boxes},
+  boxes = Block[
+    {Graphics3D, Graphics, Labeled, Row, RGBColor, GrayLevel, Hue, CMYKColor},
+    Replace[held, HoldComplete[e_] :> MakeBoxes[e, StandardForm]]
+  ];
+  boxes /. s_String /; StringEndsQ[s, "`"] && StringMatchQ[s, NumberString ~~ "`"] :> StringDrop[s, -1]
+];
+
 nb = patchGroup[nb, "ExampleNotebook", {
   Cell["Load the Calc4D paclet:", "Text", CellID -> nextCID[]],
   Cell[BoxData[RowBox[{"Needs", "[", "\"ArnoudBuzing`Calc4D`\"", "]"}]], "Input", CellID -> nextCID[]],
   Cell["Visualize both branches of the complex square root in 4D at a fixed rotation:", "Text", CellID -> nextCID[]],
-  Cell[BoxData[MakeBoxes[ComplexFunctionPlot[{Sqrt[z], -Sqrt[z]}, {z, -1 - I, 1 + I}, PlotPoints -> {12, 12}, "ShowAxes" -> True, "AxesLength" -> 2, "RotationAngles" -> {0.55, 0.35, 0.65, 0.25, -0.35, 0.15}], StandardForm]], "Input", CellID -> nextCID[]],
+  Cell[BoxData[cleanInputBoxes[HoldComplete[ComplexFunctionPlot[{Sqrt[z], -Sqrt[z]}, {z, -1 - I, 1 + I}, PlotPoints -> {12, 12}, "ShowAxes" -> True, "AxesLength" -> 2, "RotationAngles" -> {0.55, 0.35, 0.65, 0.25, -0.35, 0.15}]]]], "Input", CellID -> nextCID[]],
   Cell[BoxData[ToBoxes[ex2Out, StandardForm]], "Output", CellID -> nextCID[]],
   Cell["Visualize a 4D paraboloid solid using exterior boundary faces:", "Text", CellID -> nextCID[]],
-  Cell[BoxData[MakeBoxes[SolidPlot4D[{u, v, w, u^2 + v^2 + w^2}, {u, -1, 1}, {v, -1, 1}, {w, -1, 1}, PlotPoints -> 6, "ShowAxes" -> True, "AxesLength" -> {2, 2, 2.2, 3.8}, "RotationAngles" -> {0.3, 0.2, 0.45, 0.15, 0, 0}], StandardForm]], "Input", CellID -> nextCID[]],
+  Cell[BoxData[cleanInputBoxes[HoldComplete[SolidPlot4D[{u, v, w, u^2 + v^2 + w^2}, {u, -1, 1}, {v, -1, 1}, {w, -1, 1}, PlotPoints -> 6, "ShowAxes" -> True, "AxesLength" -> {2, 2, 2.2, 3.8}, "RotationAngles" -> {0.3, 0.2, 0.45, 0.15, 0, 0}]]]], "Input", CellID -> nextCID[]],
   Cell[BoxData[ToBoxes[ex3Out, StandardForm]], "Output", CellID -> nextCID[]]
 }];
 
