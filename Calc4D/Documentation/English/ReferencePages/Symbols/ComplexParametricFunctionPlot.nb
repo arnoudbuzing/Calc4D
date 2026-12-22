@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[     40202,        862]
-NotebookOptionsPosition[     36825,        783]
-NotebookOutlinePosition[     37526,        805]
-CellTagsIndexPosition[     37483,        802]
+NotebookDataLength[     40149,        860]
+NotebookOptionsPosition[     36773,        781]
+NotebookOutlinePosition[     37474,        803]
+CellTagsIndexPosition[     37431,        800]
 WindowTitle->ComplexParametricFunctionPlot
 WindowFrame->Normal*)
 
@@ -22,32 +22,32 @@ Notebook[{
 
 Cell[CellGroupData[{
 Cell["Metadata", "CategorizationSection",
- CellID->10196,ExpressionUUID->"fa56f22d-d125-4d2e-bdbb-3f69dbbdfa00"],
+ CellID->10196,ExpressionUUID->"5f4409f0-0f97-4198-92c5-1860a56d9941"],
 
 Cell["Symbol", "Categorization",
  CellLabel->"Entity Type",
- CellID->10197,ExpressionUUID->"01fe3c40-e9ce-4ffd-9b45-cce2a8646148"],
+ CellID->10197,ExpressionUUID->"88f8934b-f768-4158-911e-30ddca1f009d"],
 
 Cell["ArnoudBuzing/Calc4D", "Categorization",
  CellLabel->"Paclet Name",
- CellID->10198,ExpressionUUID->"194a416b-87b7-4959-acac-4d5b050499d3"],
+ CellID->10198,ExpressionUUID->"9d99273f-56de-4f34-a2e7-6e14cf5e4efc"],
 
 Cell["ArnoudBuzing`Calc4D`", "Categorization",
  CellLabel->"Context",
- CellID->10199,ExpressionUUID->"f9762329-01e4-4948-82bd-81c2d10be6f2"],
+ CellID->10199,ExpressionUUID->"6c1b2f36-3426-4856-a42e-0b75c542bdcd"],
 
 Cell["ArnoudBuzing/Calc4D/ref/ComplexParametricFunctionPlot", "Categorization",
  CellLabel->"URI",
- CellID->10200,ExpressionUUID->"c370eea3-55f1-49e0-a684-7ee497b582e3"]
+ CellID->10200,ExpressionUUID->"ea40806d-bb79-41ae-90a5-255a82e0d1eb"]
 }, Closed]],
 
 Cell[CellGroupData[{
 
 Cell["ComplexParametricFunctionPlot", "ObjectName",
- CellID->10191,ExpressionUUID->"56352db4-d87f-4b75-9ea0-c85134ea6a8d"],
+ CellID->10191,ExpressionUUID->"57496903-c9aa-4e1c-a843-8b15a1f3c872"],
 
 Cell[TextData[{
- Cell["   ", "ModInfo",ExpressionUUID->"fec3c65d-632a-4214-9738-7f156a465bd5"],
+ Cell["   ", "ModInfo",ExpressionUUID->"42cb60a5-09cb-433d-aca1-ad5b4da205d2"],
  Cell[BoxData[
   RowBox[{"ComplexParametricFunctionPlot", "[", 
    RowBox[{
@@ -61,11 +61,11 @@ Cell[TextData[{
      RowBox[{
       StyleBox["z", "TI"], ",", " ", 
       StyleBox["zmin", "TI"], ",", " ", 
-      StyleBox["zmax", "TI"]}], "}"}], ","}], "]"}]], "InlineFormula",
-  ExpressionUUID->"78a496dd-f76c-429e-8daa-405e94ff9eac"],
+      StyleBox["zmax", "TI"]}], "}"}]}], "]"}]], "InlineFormula",
+  ExpressionUUID->"5f7169c7-71af-4f72-bf61-4cd877e4d40f"],
  " \[LineSeparator]plots a parametric complex mapping from \
 \[DoubleStruckCapitalC] to \[DoubleStruckCapitalC]^2 in 4D projected to 3D.\n",
- Cell["   ", "ModInfo",ExpressionUUID->"d0614105-3438-49ea-91b3-2c18d4574208"],
+ Cell["   ", "ModInfo",ExpressionUUID->"bab50f8c-46f7-4908-a7e3-78942d3fbf74"],
  Cell[BoxData[
   RowBox[{"ComplexParametricFunctionPlot", "[", 
    RowBox[{
@@ -83,142 +83,142 @@ Cell[TextData[{
       StyleBox["z", "TI"], ",", " ", 
       StyleBox["zmin", "TI"], ",", " ", 
       StyleBox["zmax", "TI"]}], "}"}], ",", " ", 
-    StyleBox["opts", "TI"], ","}], "]"}]], "InlineFormula",ExpressionUUID->
-  "d3a4bafe-9d8f-447d-9aff-f7a65cace565"],
+    StyleBox["opts", "TI"]}], "]"}]], "InlineFormula",ExpressionUUID->
+  "6ec1198f-15a8-40fd-b96f-d5b32087859c"],
  "\[LineSeparator]plots multiple complex parametric surfaces simultaneously."
 }], "Usage",
- CellID->10192,ExpressionUUID->"28090dca-04c3-44cd-9575-d6844cfa069b"],
+ CellID->10192,ExpressionUUID->"6022702c-9348-4e88-b9bd-2b56dc377933"],
 
 Cell[TextData[{
  "Shares the same ",
  Cell[BoxData[
   ButtonBox["HoldAll",
    BaseStyle->"Link"]], "InlineFormula",ExpressionUUID->
-  "810628f2-74c8-4736-ad14-955165079a3a"],
+  "ba017d95-1634-4d30-bcd2-1215e8af1548"],
  " behavior, ",
  Cell[BoxData[
   ButtonBox["PlotPoints",
    BaseStyle->"Link"]], "InlineFormula",ExpressionUUID->
-  "fad26e81-2df8-4e2f-83dc-9fbfc32e9734"],
+  "66854fa4-dcfa-4bc1-81c1-29781cc40678"],
  " formats, singularity filtering, ",
  Cell[BoxData[
   ButtonBox["Epilog",
    BaseStyle->"Link"]], "InlineFormula",ExpressionUUID->
-  "a221d9cc-eebb-4820-8f0d-0600a411ee2b"],
+  "751bc330-decc-499e-b8f8-26622af4f5ce"],
  " DSL, and ",
  Cell[BoxData["\"\<RotationAngles\>\""], "InlineFormula",ExpressionUUID->
-  "a4685c61-2fa5-49c0-84ec-1b485e4a7e0a"],
+  "74b451b2-b1d7-4f92-813a-c4c0231bd905"],
  " static/interactive control as ",
  Cell[BoxData[
   ButtonBox["ComplexFunctionPlot",
    BaseStyle->"Link",
    ButtonData->"paclet:ArnoudBuzing/Calc4D/ref/ComplexFunctionPlot"]], 
-  "InlineFormula",ExpressionUUID->"d1a2f553-756f-44ec-aab5-8f0da0636bb2"],
+  "InlineFormula",ExpressionUUID->"5f7a8e97-1a55-4b08-9778-af77d99a6880"],
  "."
 }], "Notes",
- CellID->10193,ExpressionUUID->"caa0802e-bb5e-4fb0-8d30-0745d28c2ec1"],
+ CellID->10193,ExpressionUUID->"d4eada0d-2843-4763-bafb-551d70c2cfec"],
 
 Cell["The following options can be given:", "Notes",
- CellID->10194,ExpressionUUID->"659c875f-7f34-4014-b925-f1c3fe19a498"],
+ CellID->10194,ExpressionUUID->"502c2beb-4f08-4497-9cdf-e3ef98539455"],
 
 Cell[BoxData[GridBox[{
    {"", Cell[BoxData[
      ButtonBox["PlotPoints",
       BaseStyle->"Link"]], "InlineFormula",ExpressionUUID->
-     "1ad72cd2-d334-4d45-8d9a-f432071cb467"], Cell[BoxData[
+     "1a10e702-0002-4543-babb-7beb322dd6e5"], Cell[BoxData[
      RowBox[{"{", 
       RowBox[{"15", ",", " ", "15"}], "}"}]], "InlineFormula",ExpressionUUID->
-     "d1350cae-c0e8-422d-a75a-de23928f3c85"], Cell[
+     "c7007274-2792-4e07-a140-094765544707"], Cell[
     "grid subdivisions in the real and imaginary directions.", "TableText",
-     ExpressionUUID->"b915271c-cfe7-44db-b5aa-bd2cbe011ec7"]},
+     ExpressionUUID->"ef437a07-4548-4550-a668-c0f0b570e5bf"]},
    {"", Cell[BoxData[
      ButtonBox["PlotStyle",
       BaseStyle->"Link"]], "InlineFormula",ExpressionUUID->
-     "881c6199-2754-4f25-98f7-04ab983bfae8"], Cell[BoxData[
+     "24c05217-2315-4265-b9f9-2343fa1444e6"], Cell[BoxData[
      ButtonBox["Automatic",
       BaseStyle->"Link"]], "InlineFormula",ExpressionUUID->
-     "b3598677-f0f6-485a-912d-5e77609e5e0a"], Cell[
+     "a0a800c1-42fb-491a-8cde-bd8e963702f1"], Cell[
     "style or list of styles for the plotted surfaces.", "TableText",
-     ExpressionUUID->"5c7a79d8-5b71-4648-a7c2-fc1d66914037"]},
+     ExpressionUUID->"693bb4eb-1b02-4695-8d16-684619f2127c"]},
    {"", Cell[
     BoxData["\"\<ShowAxes\>\""], "InlineFormula",ExpressionUUID->
-     "246eae16-faa7-4fb7-8d67-57407a05974d"], Cell[BoxData[
+     "dbc96258-b2a8-4e4b-bd1b-9c6ff2784de6"], Cell[BoxData[
      ButtonBox["False",
       BaseStyle->"Link"]], "InlineFormula",ExpressionUUID->
-     "5bfdc146-877e-4b38-adb0-c2f14577e9d0"], Cell[
+     "8437091b-a423-45a6-b5fb-d68144c8afa4"], Cell[
     "whether to display projected 4D coordinate axes.", "TableText",
-     ExpressionUUID->"7ab4be8a-a111-40f1-a674-0e92c40025e8"]},
+     ExpressionUUID->"27e49cf3-8d96-4628-8d95-a5dfac47f8a9"]},
    {"", Cell[
     BoxData["\"\<AxesLength\>\""], "InlineFormula",ExpressionUUID->
-     "51c0e96e-c977-44d0-a2ff-a35391c6bb68"], Cell[BoxData[
+     "3c723fc7-d3d0-4dd5-b3a4-fa45b7a99446"], Cell[BoxData[
     "1"], "InlineFormula",ExpressionUUID->
-     "7869aa78-719e-46c6-8e6b-ae4493dc425d"], Cell[
+     "a4452908-663b-4de5-8e25-62132517e0f8"], Cell[
     "scalar or 4-element list of axis lengths.", "TableText",ExpressionUUID->
-     "d72d3a91-1209-4add-bf49-e35915a30fd8"]},
+     "16e90d80-67a8-42d8-83c8-c8b4886ffa72"]},
    {"", Cell[
     BoxData["\"\<RotationAngles\>\""], "InlineFormula",ExpressionUUID->
-     "dd2be15f-ea87-462b-a23e-64be4566e2df"], Cell[BoxData[
+     "4e399e9b-4183-407d-9809-9bed46da9472"], Cell[BoxData[
      ButtonBox["Automatic",
       BaseStyle->"Link"]], "InlineFormula",ExpressionUUID->
-     "8ee8700d-44a7-49c4-aed6-3112bd0c0bcb"], Cell[TextData[{
+     "e50216f9-b38e-4c2e-b1d9-062b13bdbc75"], Cell[TextData[{
      "6 real SO(4) rotation angles for static output, or ",
      Cell[BoxData[
       ButtonBox["Automatic",
        BaseStyle->"Link"]], "InlineFormula",ExpressionUUID->
-      "fff6772c-8912-4f03-a227-ca707d038b93"],
+      "4a08a792-7460-4dfc-8f1a-a8cf49a49348"],
      " for an interactive ",
      Cell[BoxData[
       ButtonBox["Manipulate",
        BaseStyle->"Link"]], "InlineFormula",ExpressionUUID->
-      "85357171-386e-42bb-a4ee-89adfbc4e626"],
+      "4ac39f36-7d66-4c6d-9456-2f1bdffd6f17"],
      "."
-    }], "TableText",ExpressionUUID->"fea0a8a2-acf5-45bf-b723-0f5688118d05"]},
+    }], "TableText",ExpressionUUID->"3f077b04-9c6b-4865-a56a-66d17f361e5e"]},
    {"", Cell[
     BoxData["\"\<ProjectionMethod\>\""], "InlineFormula",ExpressionUUID->
-     "1b6043de-0e07-4e4d-b6e2-a958d7179626"], Cell[
+     "8b7a6b63-c78a-46d6-8491-196abe2bb4a9"], Cell[
     BoxData["\"\<Axonometric\>\""], "InlineFormula",ExpressionUUID->
-     "4c941532-8ec7-45f7-9a32-a51fe993470d"], Cell[TextData[{
+     "2bc20af1-e0b6-415a-b7e3-f3e532294146"], Cell[TextData[{
      "projection method passed to ",
      Cell[BoxData[
       ButtonBox["Project4D",
        BaseStyle->"Link",
        ButtonData->"paclet:ArnoudBuzing/Calc4D/ref/Project4D"]], 
-      "InlineFormula",ExpressionUUID->"a605f277-1059-468b-ad2a-1533af41df69"],
+      "InlineFormula",ExpressionUUID->"5b2121e7-4b1f-4404-ab0c-679b508d25da"],
      
      "."
-    }], "TableText",ExpressionUUID->"7681e2a1-04ed-4729-bf93-d245ed065d4e"]},
+    }], "TableText",ExpressionUUID->"af08f9b5-6782-4eea-80e4-9c62649fdd35"]},
    {"", Cell[BoxData[
      ButtonBox["Epilog",
       BaseStyle->"Link"]], "InlineFormula",ExpressionUUID->
-     "c8ff0673-cf9e-4004-ae31-601899f207ad"], Cell[BoxData[
+     "d24b19c8-54f6-4be3-a9ea-699c90ae0f3d"], Cell[BoxData[
      ButtonBox["None",
       BaseStyle->"Link"]], "InlineFormula",ExpressionUUID->
-     "1059450d-59cc-4f83-a0c1-fd8111c4507a"], Cell[TextData[{
+     "30d68b79-8286-47ca-a1c0-55e6a67ca446"], Cell[TextData[{
      "list of 4D graphics primitives, ",
      Cell[BoxData[
       ButtonBox["Curve4D",
        BaseStyle->"Link",
        ButtonData->"paclet:ArnoudBuzing/Calc4D/ref/Curve4D"]], 
-      "InlineFormula",ExpressionUUID->"c8a2ac1e-ca3c-40bf-b5e1-f21efaeb590b"],
+      "InlineFormula",ExpressionUUID->"1a90d6ad-0b48-486f-9e5b-dc7a852ddbdd"],
      
      ", or ",
      Cell[BoxData[
       ButtonBox["RuledSurface4D",
        BaseStyle->"Link",
        ButtonData->"paclet:ArnoudBuzing/Calc4D/ref/RuledSurface4D"]], 
-      "InlineFormula",ExpressionUUID->"09eb5c87-f805-4a7b-a9db-4e5e01ff235f"],
+      "InlineFormula",ExpressionUUID->"e0860c97-6048-4dcd-b7d0-1439f528f11c"],
      
      " objects."
-    }], "TableText",ExpressionUUID->"14c6d910-16ce-4ba3-8d63-aac5ff60750d"]}
+    }], "TableText",ExpressionUUID->"0f0c0214-b164-4271-b581-a377f8365fce"]}
   },
   GridBoxDividers->{"Rows" -> {False, {True}, False}}]], "3ColumnTableMod",
- CellID->10195,ExpressionUUID->"35b8926b-4776-4896-b6fc-e2c902d619fa"]
+ CellID->10195,ExpressionUUID->"3cea21a6-1015-4b59-a325-6ed8106f3cc1"]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["Basic Examples", "PrimaryExamplesSection",
- CellID->10208,ExpressionUUID->"fb4b1d7b-b022-40e5-bddf-98b311f63f6d"],
+ CellID->10208,ExpressionUUID->"1160777a-d89a-4741-bcbf-961c3e33d713"],
 
 Cell[TextData[{
  "Visualize the complex circle ",
@@ -227,16 +227,14 @@ Cell[TextData[{
    RowBox[{
     RowBox[{
      ButtonBox["Cos",
-      BaseStyle->"Link"], "[", 
-     RowBox[{"z", ","}], "]"}], ",", " ", 
+      BaseStyle->"Link"], "[", "z", "]"}], ",", " ", 
     RowBox[{
      ButtonBox["Sin",
-      BaseStyle->"Link"], "[", 
-     RowBox[{"z", ","}], "]"}]}], "}"}]], "InlineFormula",ExpressionUUID->
-  "0df2dfe4-ef8a-4073-b693-dc02f5a95f72"],
+      BaseStyle->"Link"], "[", "z", "]"}]}], "}"}]], "InlineFormula",
+  ExpressionUUID->"d0045d68-ae39-476d-9a1c-f5e29dfe70c5"],
  ":"
 }], "ExampleText",
- CellID->10201,ExpressionUUID->"c652bb80-1682-4e6e-b80f-307157eed0a8"],
+ CellID->10201,ExpressionUUID->"8bdedd73-e7b1-4f67-a642-ce3c5811807d"],
 
 Cell[CellGroupData[{
 
@@ -267,7 +265,7 @@ Cell[BoxData[
      "0.4`", ",", "0.2`", ",", "0.45`", ",", "0.1`", ",", "0", ",", "0"}], 
      "}"}]}]}], "]"}]], "Input",
  CellLabel->"In[1]:=",
- CellID->10202,ExpressionUUID->"4f9380ff-0583-41a1-b987-5f73a2380b8f"],
+ CellID->10202,ExpressionUUID->"8c925b07-7086-45a2-ab36-ee7618c3d253"],
 
 Cell[BoxData[
  Graphics3DBox[{{
@@ -463,7 +461,7 @@ bsqddDfjzrqbcxc3/A9zv/ZT
   Lighting->"Neutral",
   PlotRange->All]], "Output",
  CellLabel->"Out[1]=",
- CellID->10203,ExpressionUUID->"bfe03ca5-19b2-4c92-91c4-aba79ce6d561"]
+ CellID->10203,ExpressionUUID->"5ccfb2ec-9597-4912-8648-7aee4a137149"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -471,12 +469,12 @@ Cell[CellGroupData[{
 Cell[BoxData[
  InterpretationBox[Cell[
   "\t", "ExampleDelimiter",ExpressionUUID->
-   "51291719-8d2a-4b50-940c-68210cd6d727"],
+   "4b7a6a1c-6ea5-4de8-9412-f52ced50d85f"],
   $Line = 0; Null]], "ExampleDelimiter",
- CellID->10207,ExpressionUUID->"190c8274-9dca-4a85-8248-c113409d6fe8"],
+ CellID->10207,ExpressionUUID->"8f848ee9-f3d0-4e39-a3df-19975ee2d4a6"],
 
 Cell["Visualize two parametric complex surfaces together:", "ExampleText",
- CellID->10204,ExpressionUUID->"a92117c8-f9fb-4b42-9a1c-2af653a12c0e"],
+ CellID->10204,ExpressionUUID->"ab3ab676-b662-40f8-9aed-53a535589101"],
 
 Cell[CellGroupData[{
 
@@ -506,7 +504,7 @@ Cell[BoxData[
      "0.3`", ",", "0.25`", ",", "0.35`", ",", "0", ",", "0", ",", "0"}], 
      "}"}]}]}], "]"}]], "Input",
  CellLabel->"In[1]:=",
- CellID->10205,ExpressionUUID->"3be75570-311b-4a66-ae0a-2378fd3dd3aa"],
+ CellID->10205,ExpressionUUID->"930d7d86-2989-467e-b9db-375013e1a8e0"],
 
 Cell[BoxData[
  Graphics3DBox[{{}, {
@@ -726,7 +724,7 @@ avfZ7P3Dze3fx1zu8Smff3ouFJ5f7u5eXovF17dS6e29XH7/qFQ+PqvVz69a
   Lighting->"Neutral",
   PlotRange->All]], "Output",
  CellLabel->"Out[1]=",
- CellID->10206,ExpressionUUID->"aa8326a3-65be-4020-b264-766104f2217a"]
+ CellID->10206,ExpressionUUID->"a576bd94-54ff-4fe8-b402-f383e51aa4de"]
 }, Open  ]]
 }, Open  ]]
 }, Open  ]],
@@ -734,51 +732,51 @@ avfZ7P3Dze3fx1zu8Smff3ouFJ5f7u5eXovF17dS6e29XH7/qFQ+PqvVz69a
 Cell[CellGroupData[{
 
 Cell["See Also", "SeeAlsoSection",
- CellID->10209,ExpressionUUID->"3b295d56-00fe-4674-97ea-ed084b56d51c"],
+ CellID->10209,ExpressionUUID->"9bab8588-36c8-437c-a344-466dd18aeaff"],
 
 Cell[TextData[{
  Cell[BoxData[
   ButtonBox["ComplexFunctionPlot",
    BaseStyle->"Link",
    ButtonData->"paclet:ArnoudBuzing/Calc4D/ref/ComplexFunctionPlot"]], 
-  "InlineFormula",ExpressionUUID->"f08146ef-f80a-4923-a8de-38cc9eea4e19"],
+  "InlineFormula",ExpressionUUID->"1298c6b8-c10e-4e25-be11-59c0d3a9a7ef"],
  StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
  Cell[BoxData[
   ButtonBox["Curve4D",
    BaseStyle->"Link",
    ButtonData->"paclet:ArnoudBuzing/Calc4D/ref/Curve4D"]], "InlineFormula",
-  ExpressionUUID->"c57d6b0c-846e-4159-bdf9-4dcd951cb8d5"],
+  ExpressionUUID->"2da583fb-0f57-4a39-a08a-87e1dde64e45"],
  StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
  Cell[BoxData[
   ButtonBox["RuledSurface4D",
    BaseStyle->"Link",
    ButtonData->"paclet:ArnoudBuzing/Calc4D/ref/RuledSurface4D"]], 
-  "InlineFormula",ExpressionUUID->"67f9f935-9308-4015-a5e3-5a41abf9a71e"],
+  "InlineFormula",ExpressionUUID->"218c5c64-602d-4bf5-a992-6ead22b6ced7"],
  StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
  Cell[BoxData[
   ButtonBox["Axes4D",
    BaseStyle->"Link",
    ButtonData->"paclet:ArnoudBuzing/Calc4D/ref/Axes4D"]], "InlineFormula",
-  ExpressionUUID->"c56a091b-3b9d-4e2b-a1ed-d0950255a529"],
+  ExpressionUUID->"762f10c6-0c55-479f-87ef-eccf84420d15"],
  StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
  Cell[BoxData[
   ButtonBox["RotationMatrix4D",
    BaseStyle->"Link",
    ButtonData->"paclet:ArnoudBuzing/Calc4D/ref/RotationMatrix4D"]], 
-  "InlineFormula",ExpressionUUID->"033362f5-8de5-4112-aa2e-07cfa3cb9ca1"]
+  "InlineFormula",ExpressionUUID->"50bcff59-ef03-4868-a2cc-ca07d7dad463"]
 }], "SeeAlso",
- CellID->10210,ExpressionUUID->"3b8792f9-3fbd-4386-9106-1560e772e8ea"]
+ CellID->10210,ExpressionUUID->"1302be81-5ad7-4c5e-b31d-9a950f908cf7"]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["More About", "MoreAboutSection",
- CellID->10211,ExpressionUUID->"513c103e-1877-420c-9854-f6c49b012903"],
+ CellID->10211,ExpressionUUID->"66dac3c0-2fbe-4b1e-a1b2-7023ae6514ae"],
 
 Cell[TextData[ButtonBox["Calc4D: 4D Visualization of Mappings",
  BaseStyle->"Link",
  ButtonData->"paclet:ArnoudBuzing/Calc4D/guide/Calc4D"]], "MoreAbout",
- CellID->10212,ExpressionUUID->"72104df4-684d-431f-9672-ec94ee074716"]
+ CellID->10212,ExpressionUUID->"e0e7ede5-4da0-4575-bd36-9b470ec7aa88"]
 }, Open  ]]
 },
 WindowTitle->"ComplexParametricFunctionPlot",
@@ -791,7 +789,7 @@ TaggingRules-><|
 FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
 StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
   CharacterEncoding -> "UTF-8"],
-ExpressionUUID->"32f872c1-67a4-4b3e-93fe-18b1e99c65a6"
+ExpressionUUID->"f36bd8a5-f8cd-49e9-b1df-cb90850f47b7"
 ]
 (* End of Notebook Content *)
 
@@ -805,63 +803,63 @@ CellTagsIndex->{}
 (*NotebookFileOutline
 Notebook[{
 Cell[CellGroupData[{
-Cell[619, 23, 112, 1, 70, "CategorizationSection",ExpressionUUID->"fa56f22d-d125-4d2e-bdbb-3f69dbbdfa00",
+Cell[619, 23, 112, 1, 70, "CategorizationSection",ExpressionUUID->"5f4409f0-0f97-4198-92c5-1860a56d9941",
  CellID->10196],
-Cell[734, 26, 130, 2, 70, "Categorization",ExpressionUUID->"01fe3c40-e9ce-4ffd-9b45-cce2a8646148",
+Cell[734, 26, 130, 2, 70, "Categorization",ExpressionUUID->"88f8934b-f768-4158-911e-30ddca1f009d",
  CellID->10197],
-Cell[867, 30, 143, 2, 70, "Categorization",ExpressionUUID->"194a416b-87b7-4959-acac-4d5b050499d3",
+Cell[867, 30, 143, 2, 70, "Categorization",ExpressionUUID->"9d99273f-56de-4f34-a2e7-6e14cf5e4efc",
  CellID->10198],
-Cell[1013, 34, 140, 2, 70, "Categorization",ExpressionUUID->"f9762329-01e4-4948-82bd-81c2d10be6f2",
+Cell[1013, 34, 140, 2, 70, "Categorization",ExpressionUUID->"6c1b2f36-3426-4856-a42e-0b75c542bdcd",
  CellID->10199],
-Cell[1156, 38, 169, 2, 70, "Categorization",ExpressionUUID->"c370eea3-55f1-49e0-a684-7ee497b582e3",
+Cell[1156, 38, 169, 2, 70, "Categorization",ExpressionUUID->"ea40806d-bb79-41ae-90a5-255a82e0d1eb",
  CellID->10200]
 }, Closed]],
 Cell[CellGroupData[{
-Cell[1362, 45, 122, 1, 70, "ObjectName",ExpressionUUID->"56352db4-d87f-4b75-9ea0-c85134ea6a8d",
+Cell[1362, 45, 122, 1, 70, "ObjectName",ExpressionUUID->"57496903-c9aa-4e1c-a843-8b15a1f3c872",
  CellID->10191],
-Cell[1487, 48, 1576, 41, 70, "Usage",ExpressionUUID->"28090dca-04c3-44cd-9575-d6844cfa069b",
+Cell[1487, 48, 1566, 41, 70, "Usage",ExpressionUUID->"6022702c-9348-4e88-b9bd-2b56dc377933",
  CellID->10192],
-Cell[3066, 91, 982, 27, 70, "Notes",ExpressionUUID->"caa0802e-bb5e-4fb0-8d30-0745d28c2ec1",
+Cell[3056, 91, 982, 27, 70, "Notes",ExpressionUUID->"d4eada0d-2843-4763-bafb-551d70c2cfec",
  CellID->10193],
-Cell[4051, 120, 123, 1, 70, "Notes",ExpressionUUID->"659c875f-7f34-4014-b925-f1c3fe19a498",
+Cell[4041, 120, 123, 1, 70, "Notes",ExpressionUUID->"502c2beb-4f08-4497-9cdf-e3ef98539455",
  CellID->10194],
-Cell[4177, 123, 4169, 91, 70, "3ColumnTableMod",ExpressionUUID->"35b8926b-4776-4896-b6fc-e2c902d619fa",
+Cell[4167, 123, 4169, 91, 70, "3ColumnTableMod",ExpressionUUID->"3cea21a6-1015-4b59-a325-6ed8106f3cc1",
  CellID->10195]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[8383, 219, 119, 1, 70, "PrimaryExamplesSection",ExpressionUUID->"fb4b1d7b-b022-40e5-bddf-98b311f63f6d",
+Cell[8373, 219, 119, 1, 70, "PrimaryExamplesSection",ExpressionUUID->"1160777a-d89a-4741-bcbf-961c3e33d713",
  CellID->10208],
-Cell[8505, 222, 482, 16, 70, "ExampleText",ExpressionUUID->"c652bb80-1682-4e6e-b80f-307157eed0a8",
+Cell[8495, 222, 440, 14, 70, "ExampleText",ExpressionUUID->"8bdedd73-e7b1-4f67-a642-ce3c5811807d",
  CellID->10201],
 Cell[CellGroupData[{
-Cell[9012, 242, 987, 27, 70, "Input",ExpressionUUID->"4f9380ff-0583-41a1-b987-5f73a2380b8f",
+Cell[8960, 240, 987, 27, 70, "Input",ExpressionUUID->"8c925b07-7086-45a2-ab36-ee7618c3d253",
  CellID->10202],
-Cell[10002, 271, 10732, 194, 70, "Output",ExpressionUUID->"bfe03ca5-19b2-4c92-91c4-aba79ce6d561",
+Cell[9950, 269, 10732, 194, 70, "Output",ExpressionUUID->"5ccfb2ec-9597-4912-8648-7aee4a137149",
  CellID->10203]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[20771, 470, 238, 5, 70, "ExampleDelimiter",ExpressionUUID->"190c8274-9dca-4a85-8248-c113409d6fe8",
+Cell[20719, 468, 238, 5, 70, "ExampleDelimiter",ExpressionUUID->"8f848ee9-f3d0-4e39-a3df-19975ee2d4a6",
  CellID->10207],
-Cell[21012, 477, 145, 1, 70, "ExampleText",ExpressionUUID->"a92117c8-f9fb-4b42-9a1c-2af653a12c0e",
+Cell[20960, 475, 145, 1, 70, "ExampleText",ExpressionUUID->"ab3ab676-b662-40f8-9aed-53a535589101",
  CellID->10204],
 Cell[CellGroupData[{
-Cell[21182, 482, 887, 26, 70, "Input",ExpressionUUID->"3be75570-311b-4a66-ae0a-2378fd3dd3aa",
+Cell[21130, 480, 887, 26, 70, "Input",ExpressionUUID->"930d7d86-2989-467e-b9db-375013e1a8e0",
  CellID->10205],
-Cell[22072, 510, 12825, 218, 70, "Output",ExpressionUUID->"aa8326a3-65be-4020-b264-766104f2217a",
+Cell[22020, 508, 12825, 218, 70, "Output",ExpressionUUID->"a576bd94-54ff-4fe8-b402-f383e51aa4de",
  CellID->10206]
 }, Open  ]]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[34958, 735, 105, 1, 70, "SeeAlsoSection",ExpressionUUID->"3b295d56-00fe-4674-97ea-ed084b56d51c",
+Cell[34906, 733, 105, 1, 70, "SeeAlsoSection",ExpressionUUID->"9bab8588-36c8-437c-a344-466dd18aeaff",
  CellID->10209],
-Cell[35066, 738, 1369, 31, 70, "SeeAlso",ExpressionUUID->"3b8792f9-3fbd-4386-9106-1560e772e8ea",
+Cell[35014, 736, 1369, 31, 70, "SeeAlso",ExpressionUUID->"1302be81-5ad7-4c5e-b31d-9a950f908cf7",
  CellID->10210]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[36472, 774, 109, 1, 70, "MoreAboutSection",ExpressionUUID->"513c103e-1877-420c-9854-f6c49b012903",
+Cell[36420, 772, 109, 1, 70, "MoreAboutSection",ExpressionUUID->"66dac3c0-2fbe-4b1e-a1b2-7023ae6514ae",
  CellID->10211],
-Cell[36584, 777, 225, 3, 70, "MoreAbout",ExpressionUUID->"72104df4-684d-431f-9672-ec94ee074716",
+Cell[36532, 775, 225, 3, 70, "MoreAbout",ExpressionUUID->"e0e7ede5-4da0-4575-bd36-9b470ec7aa88",
  CellID->10212]
 }, Open  ]]
 }

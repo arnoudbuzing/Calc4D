@@ -21,10 +21,11 @@ sysLink[name_String] := ButtonBox[name, BaseStyle -> "Link"];
 pacLink[name_String] := ButtonBox[name, BaseStyle -> "Link", ButtonData -> "paclet:ArnoudBuzing/Calc4D/ref/" <> name];
 ti[name_String] := StyleBox[name, "TI"];
 inlineF[box_] := Cell[BoxData[box], "InlineFormula"];
-commaJoin[args_List] := If[args === {}, {}, Most[Flatten[Map[{#, ",", " "} &, args], 1]]];
-fnCall[name_String, args_List] := RowBox[{name, "[", RowBox[commaJoin[args]], "]"}];
-pacCall[name_String, args_List] := RowBox[{pacLink[name], "[", RowBox[commaJoin[args]], "]"}];
-sysCall[name_String, args_List] := RowBox[{sysLink[name], "[", RowBox[commaJoin[args]], "]"}];
+commaJoin[args_List] := If[args === {}, {}, Drop[Flatten[Map[{#, ",", " "} &, args], 1], -2]];
+fnArgs[args_List] := If[Length[args] === 1, First[args], RowBox[commaJoin[args]]];
+fnCall[name_String, args_List] := RowBox[{name, "[", fnArgs[args], "]"}];
+pacCall[name_String, args_List] := RowBox[{pacLink[name], "[", fnArgs[args], "]"}];
+sysCall[name_String, args_List] := RowBox[{sysLink[name], "[", fnArgs[args], "]"}];
 strBox[s_String] := "\"" <> s <> "\"";
 
 asParts[s_String] := {s};
