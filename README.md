@@ -8,6 +8,13 @@ It implements six-plane SO(4) rotation matrices and configurable 4D-to-3D projec
 
 ## Installation
 
+Install directly from the latest [GitHub Release](https://github.com/arnoudbuzing/Calc4D/releases/tag/v1.0.0):
+
+```wl
+PacletInstall["https://github.com/arnoudbuzing/Calc4D/releases/download/v1.0.0/ArnoudBuzing__Calc4D-1.0.0.paclet"]
+Needs["ArnoudBuzing`Calc4D`"]
+```
+
 Load directly from the local repository during development:
 
 ```wl
@@ -25,7 +32,7 @@ Needs["ArnoudBuzing`Calc4D`"];
 ## Exported Symbols
 
 ### Complex Surface Plots
-- `ComplexFunctionPlot` — visualizes one or more complex functions $f: \mathbb{C} \to \mathbb{C}$ as surfaces $\{ \operatorname{Re}(z), \operatorname{Im}(z), \operatorname{Re}(w), \operatorname{Im}(w) \}$ projected from $\mathbb{R}^4$ to $\mathbb{R}^3$.
+- `ComplexFunctionPlot` — visualizes one or more complex functions $f: \mathbb{C} \to \mathbb{C}$ as surfaces $(\mathrm{Re}(z), \mathrm{Im}(z), \mathrm{Re}(w), \mathrm{Im}(w))$ projected from $\mathbb{R}^4$ to $\mathbb{R}^3$.
 - `ComplexParametricFunctionPlot` — visualizes one or more parametric mappings $\alpha: \mathbb{C} \to \mathbb{C}^2$ projected from $\mathbb{R}^4$ to $\mathbb{R}^3$.
 - `Curve4D` — parametric 4D curve overlay inside `Epilog`.
 - `RuledSurface4D` — parametric 4D surface overlay inside `Epilog`.
@@ -97,7 +104,7 @@ SolidPlot4D[
 
 ## Note on 4D-to-3D Projections
 
-The default `"Axonometric"` matrix uses rows `{{-1, -1, -1}/Sqrt[3], {1, 0, 0}, {0, 1, 0}, {0, 0, 1}}`. Its Gram matrix satisfies $M^T M = \frac{1}{3}(3 I + J)$ with singular values $\{\sqrt{2}, 1, 1\}$, so it preserves unit axis lengths as a classic oblique/axonometric convention rather than being strictly orthogonal/isometric. For a true scaled orthogonal (tetrahedral) projection with $M^T M = \frac{4}{3} I_3$ and equal pairwise axis angles $\arccos(-1/3)$, pass `"ProjectionMethod" -> "Tetrahedral"`.
+The default `"Axonometric"` matrix uses rows `{{-1, -1, -1}/Sqrt[3], {1, 0, 0}, {0, 1, 0}, {0, 0, 1}}`. Its Gram matrix satisfies $M^T M = \frac{1}{3}(3 I + J)$ with singular values $\lbrace \sqrt{2}, 1, 1 \rbrace$, so it preserves unit axis lengths as a classic oblique/axonometric convention rather than being strictly orthogonal/isometric. For a true scaled orthogonal (tetrahedral) projection with $M^T M = \frac{4}{3} I_3$ and equal pairwise axis angles $\arccos(-1/3)$, pass `"ProjectionMethod" -> "Tetrahedral"`.
 
 ## Repository Layout
 
