@@ -1,0 +1,330 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     11274,        321]
+NotebookOptionsPosition[      7968,        242]
+NotebookOutlinePosition[      8630,        264]
+CellTagsIndexPosition[      8587,        261]
+WindowTitle->RotationMatrix4D
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Metadata", "CategorizationSection",
+ CellID->10006,ExpressionUUID->"17629179-eb6f-4730-b204-c3eeeebc38d2"],
+
+Cell["Symbol", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->10007,ExpressionUUID->"3b733bce-237c-4676-8c15-4d9010bfa319"],
+
+Cell["ArnoudBuzing/Calc4D", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->10008,ExpressionUUID->"f89a64be-2aba-4741-9afa-9e7722413d40"],
+
+Cell["ArnoudBuzing`Calc4D`", "Categorization",
+ CellLabel->"Context",
+ CellID->10009,ExpressionUUID->"badafa76-88d5-4596-926b-13d0c18c8d53"],
+
+Cell["ArnoudBuzing/Calc4D/ref/RotationMatrix4D", "Categorization",
+ CellLabel->"URI",
+ CellID->10010,ExpressionUUID->"7c6d7eda-c50a-4a6f-bbae-3a0186456c90"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["RotationMatrix4D", "ObjectName",
+ CellID->10001,ExpressionUUID->"bc70d62d-d8f9-40b9-9fd1-e661088816c9"],
+
+Cell[TextData[{
+ Cell["   ", "ModInfo",ExpressionUUID->"1df7502f-07c6-43fc-8442-78c074b6efcf"],
+ Cell[BoxData[
+  RowBox[{"RotationMatrix4D", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+      StyleBox["t1", "TI"], ",", " ", 
+      StyleBox["t2", "TI"], ",", " ", 
+      StyleBox["t3", "TI"], ",", " ", 
+      StyleBox["t4", "TI"], ",", " ", 
+      StyleBox["t5", "TI"], ",", " ", 
+      StyleBox["t6", "TI"], ","}], "}"}], ","}], "]"}]], "InlineFormula",
+  ExpressionUUID->"d703ec09-c08b-43aa-9a7a-075f538e3f2b"],
+ " \[LineSeparator]returns the 4\[Times]4 SO(4) rotation matrix formed by \
+plane rotations in the xy, xz, xw, yz, yw, and zw planes.\n",
+ Cell["   ", "ModInfo",ExpressionUUID->"3c181255-9ec7-421c-b0e1-9bce8a0efcba"],
+ Cell[BoxData[
+  RowBox[{"RotationMatrix4D", "[", 
+   RowBox[{
+    StyleBox["t1", "TI"], ",", " ", 
+    StyleBox["t2", "TI"], ",", " ", 
+    StyleBox["t3", "TI"], ",", " ", 
+    StyleBox["t4", "TI"], ",", " ", 
+    StyleBox["t5", "TI"], ",", " ", 
+    StyleBox["t6", "TI"], ","}], "]"}]], "InlineFormula",ExpressionUUID->
+  "87e6ad28-8c47-4816-9389-8e70ec69340f"],
+ "\[LineSeparator]accepts the six rotation angles as separate arguments."
+}], "Usage",
+ CellID->10002,ExpressionUUID->"df6abc7a-8fde-4a02-8ada-4f316c710c34"],
+
+Cell["\<\
+The six angles correspond to the elementary rotations in the coordinate \
+planes (1,2), (1,3), (1,4), (2,3), (2,4), and (3,4) in that order.\
+\>", "Notes",
+ CellID->10003,ExpressionUUID->"6d436b72-5aad-4525-9bdc-7624a23fec52"],
+
+Cell["\<\
+Exact symbolic angles yield exact orthogonal matrices; machine-precision \
+angles yield machine-precision matrices.\
+\>", "Notes",
+ CellID->10004,ExpressionUUID->"d966640b-8447-48e2-88ea-e4948c4c2659"],
+
+Cell[TextData[{
+ "Use ",
+ Cell[BoxData[
+  ButtonBox["Project4D",
+   BaseStyle->"Link",
+   ButtonData->"paclet:ArnoudBuzing/Calc4D/ref/Project4D"]], "InlineFormula",
+  ExpressionUUID->"cd17b7da-b6e3-4d6d-a435-4f1256b43421"],
+ " to project rotated 4D coordinates into 3D."
+}], "Notes",
+ CellID->10005,ExpressionUUID->"5d158549-90fe-4048-8706-092fcb324743"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Basic Examples", "PrimaryExamplesSection",
+ CellID->10018,ExpressionUUID->"c8a552a5-2d17-4601-b8e1-ca786ef9d6cb"],
+
+Cell["\<\
+Verify that the zero-angle rotation is the 4\[Times]4 identity matrix:\
+\>", "ExampleText",
+ CellID->10011,ExpressionUUID->"985b1046-c13f-4edb-858b-e75a8adc9a10"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"RotationMatrix4D", "[", 
+  RowBox[{"{", 
+   RowBox[{"0", ",", "0", ",", "0", ",", "0", ",", "0", ",", "0"}], "}"}], 
+  "]"}]], "Input",
+ CellLabel->"In[1]:=",
+ CellID->10012,ExpressionUUID->"fbb2c5b7-00c0-4c78-9b0f-48c11e2fc8f8"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"1", ",", "0", ",", "0", ",", "0"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"0", ",", "1", ",", "0", ",", "0"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"0", ",", "0", ",", "1", ",", "0"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"0", ",", "0", ",", "0", ",", "1"}], "}"}]}], "}"}]], "Output",
+ CellLabel->"Out[1]=",
+ CellID->10013,ExpressionUUID->"ddf430bc-6c79-4f74-bfa8-c0b6bcf0e356"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "6b0a6f74-f485-444f-860b-95ad47ff788e"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->10017,ExpressionUUID->"9d46d95e-0222-4a9e-b341-6e51ff555c8d"],
+
+Cell["\<\
+Check orthogonality and determinant of an arbitrary SO(4) rotation:\
+\>", "ExampleText",
+ CellID->10014,ExpressionUUID->"26382ee3-f74f-4359-a5d1-f3dd71663814"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"r", "=", 
+   RowBox[{"RotationMatrix4D", "[", 
+    RowBox[{
+     FractionBox["\[Pi]", "4"], ",", 
+     FractionBox["\[Pi]", "3"], ",", 
+     FractionBox["\[Pi]", "6"], ",", "0", ",", "0", ",", "0"}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"Chop", "[", 
+    RowBox[{"N", "[", 
+     RowBox[{
+      RowBox[{
+       TemplateBox[{"r"},
+        "Transpose"], ".", "r"}], "-", 
+      RowBox[{"IdentityMatrix", "[", "4", "]"}]}], "]"}], "]"}], ",", 
+   RowBox[{"Chop", "[", 
+    RowBox[{"N", "[", 
+     RowBox[{"Det", "[", "r", "]"}], "]"}], "]"}]}], "}"}]}], "Input",
+ CellLabel->"In[1]:=",
+ CellID->10015,ExpressionUUID->"0867a1b8-f79d-4d8b-a0ff-30958a1d8131"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"0", ",", "0", ",", "0", ",", "0"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", "0", ",", "0", ",", "0"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", "0", ",", "0", ",", "0"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", "0", ",", "0", ",", "0"}], "}"}]}], "}"}], ",", 
+   "1.`"}], "}"}]], "Output",
+ CellLabel->"Out[1]=",
+ CellID->10016,ExpressionUUID->"9c2b627b-384d-483a-a3ac-824b7df6d3b8"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["See Also", "SeeAlsoSection",
+ CellID->10019,ExpressionUUID->"50cd80ec-a66d-4cfc-bbb8-6ac154a47b00"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["Project4D",
+   BaseStyle->"Link",
+   ButtonData->"paclet:ArnoudBuzing/Calc4D/ref/Project4D"]], "InlineFormula",
+  ExpressionUUID->"41b07098-020b-4c54-ad2a-0f2a2969394d"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[
+  ButtonBox["Axes4D",
+   BaseStyle->"Link",
+   ButtonData->"paclet:ArnoudBuzing/Calc4D/ref/Axes4D"]], "InlineFormula",
+  ExpressionUUID->"bb787c7c-ecb5-4711-a16a-e74097271ac7"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[
+  ButtonBox["ComplexFunctionPlot",
+   BaseStyle->"Link",
+   ButtonData->"paclet:ArnoudBuzing/Calc4D/ref/ComplexFunctionPlot"]], 
+  "InlineFormula",ExpressionUUID->"36d542f9-0237-45fb-9873-3e70f6d99126"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[
+  ButtonBox["SolidPlot4D",
+   BaseStyle->"Link",
+   ButtonData->"paclet:ArnoudBuzing/Calc4D/ref/SolidPlot4D"]], 
+  "InlineFormula",ExpressionUUID->"c9cb98e3-4d4e-4ecd-b34a-e48c8838471b"]
+}], "SeeAlso",
+ CellID->10020,ExpressionUUID->"d5fa8105-fee6-4411-bd35-7973ca400c99"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["More About", "MoreAboutSection",
+ CellID->10021,ExpressionUUID->"afbdf5cb-afee-4bdf-9be8-8c3d44d842e4"],
+
+Cell[TextData[ButtonBox["Calc4D: 4D Visualization of Mappings",
+ BaseStyle->"Link",
+ ButtonData->"paclet:ArnoudBuzing/Calc4D/guide/Calc4D"]], "MoreAbout",
+ CellID->10022,ExpressionUUID->"4063b777-80be-463d-b01c-ebbb8054f39a"]
+}, Open  ]]
+},
+WindowTitle->"RotationMatrix4D",
+TaggingRules-><|
+ "Metadata" -> <|
+   "title" -> "RotationMatrix4D", "uri" -> 
+    "ArnoudBuzing/Calc4D/ref/RotationMatrix4D", "context" -> 
+    "ArnoudBuzing`Calc4D`", "paclet" -> "ArnoudBuzing/Calc4D", "type" -> 
+    "Symbol"|>|>,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"32f872c1-67a4-4b3e-93fe-18b1e99c65a6"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[606, 23, 112, 1, 70, "CategorizationSection",ExpressionUUID->"17629179-eb6f-4730-b204-c3eeeebc38d2",
+ CellID->10006],
+Cell[721, 26, 130, 2, 70, "Categorization",ExpressionUUID->"3b733bce-237c-4676-8c15-4d9010bfa319",
+ CellID->10007],
+Cell[854, 30, 143, 2, 70, "Categorization",ExpressionUUID->"f89a64be-2aba-4741-9afa-9e7722413d40",
+ CellID->10008],
+Cell[1000, 34, 140, 2, 70, "Categorization",ExpressionUUID->"badafa76-88d5-4596-926b-13d0c18c8d53",
+ CellID->10009],
+Cell[1143, 38, 156, 2, 70, "Categorization",ExpressionUUID->"7c6d7eda-c50a-4a6f-bbae-3a0186456c90",
+ CellID->10010]
+}, Closed]],
+Cell[CellGroupData[{
+Cell[1336, 45, 109, 1, 70, "ObjectName",ExpressionUUID->"bc70d62d-d8f9-40b9-9fd1-e661088816c9",
+ CellID->10001],
+Cell[1448, 48, 1259, 29, 70, "Usage",ExpressionUUID->"df6abc7a-8fde-4a02-8ada-4f316c710c34",
+ CellID->10002],
+Cell[2710, 79, 236, 4, 70, "Notes",ExpressionUUID->"6d436b72-5aad-4525-9bdc-7624a23fec52",
+ CellID->10003],
+Cell[2949, 85, 211, 4, 70, "Notes",ExpressionUUID->"d966640b-8447-48e2-88ea-e4948c4c2659",
+ CellID->10004],
+Cell[3163, 91, 354, 9, 70, "Notes",ExpressionUUID->"5d158549-90fe-4048-8706-092fcb324743",
+ CellID->10005]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3554, 105, 119, 1, 70, "PrimaryExamplesSection",ExpressionUUID->"c8a552a5-2d17-4601-b8e1-ca786ef9d6cb",
+ CellID->10018],
+Cell[3676, 108, 172, 3, 70, "ExampleText",ExpressionUUID->"985b1046-c13f-4edb-858b-e75a8adc9a10",
+ CellID->10011],
+Cell[CellGroupData[{
+Cell[3873, 115, 253, 6, 70, "Input",ExpressionUUID->"fbb2c5b7-00c0-4c78-9b0f-48c11e2fc8f8",
+ CellID->10012],
+Cell[4129, 123, 463, 12, 70, "Output",ExpressionUUID->"ddf430bc-6c79-4f74-bfa8-c0b6bcf0e356",
+ CellID->10013]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4629, 140, 238, 5, 70, "ExampleDelimiter",ExpressionUUID->"9d46d95e-0222-4a9e-b341-6e51ff555c8d",
+ CellID->10017],
+Cell[4870, 147, 169, 3, 70, "ExampleText",ExpressionUUID->"26382ee3-f74f-4359-a5d1-f3dd71663814",
+ CellID->10014],
+Cell[CellGroupData[{
+Cell[5064, 154, 714, 22, 70, "Input",ExpressionUUID->"0867a1b8-f79d-4d8b-a0ff-30958a1d8131",
+ CellID->10015],
+Cell[5781, 178, 534, 15, 70, "Output",ExpressionUUID->"9c2b627b-384d-483a-a3ac-824b7df6d3b8",
+ CellID->10016]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[6376, 200, 105, 1, 70, "SeeAlsoSection",ExpressionUUID->"50cd80ec-a66d-4cfc-bbb8-6ac154a47b00",
+ CellID->10019],
+Cell[6484, 203, 1094, 25, 70, "SeeAlso",ExpressionUUID->"d5fa8105-fee6-4411-bd35-7973ca400c99",
+ CellID->10020]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[7615, 233, 109, 1, 70, "MoreAboutSection",ExpressionUUID->"afbdf5cb-afee-4bdf-9be8-8c3d44d842e4",
+ CellID->10021],
+Cell[7727, 236, 225, 3, 70, "MoreAbout",ExpressionUUID->"4063b777-80be-463d-b01c-ebbb8054f39a",
+ CellID->10022]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

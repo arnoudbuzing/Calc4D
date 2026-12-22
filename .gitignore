@@ -1,0 +1,4 @@
+build/
+Calc4D/build/
+*.paclet
+.DS_Store

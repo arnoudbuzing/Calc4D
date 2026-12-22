@@ -1,0 +1,279 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[      9246,        270]
+NotebookOptionsPosition[      6083,        194]
+NotebookOutlinePosition[      6716,        215]
+CellTagsIndexPosition[      6673,        212]
+WindowTitle->MakeMesh
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Metadata", "CategorizationSection",
+ CellID->10072,ExpressionUUID->"42443589-35ed-4b0d-a491-f1a2dc568837"],
+
+Cell["Symbol", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->10073,ExpressionUUID->"ebadcac8-084f-4803-8831-4433098470d0"],
+
+Cell["ArnoudBuzing/Calc4D", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->10074,ExpressionUUID->"4cea2ad7-c2d0-45b4-8cce-012ad55b9745"],
+
+Cell["ArnoudBuzing`Calc4D`", "Categorization",
+ CellLabel->"Context",
+ CellID->10075,ExpressionUUID->"a6a7712f-55fd-4b4a-b4ce-7ef3feac0a47"],
+
+Cell["ArnoudBuzing/Calc4D/ref/MakeMesh", "Categorization",
+ CellLabel->"URI",
+ CellID->10076,ExpressionUUID->"e8aa6594-fead-4b16-ac84-55c4f27dfa4c"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["MakeMesh", "ObjectName",
+ CellID->10068,ExpressionUUID->"b1ff7856-1064-43d8-b431-95b68ac1a1c4"],
+
+Cell[TextData[{
+ Cell["   ", "ModInfo",ExpressionUUID->"b1a7465d-239d-4347-a59d-65ecb63ea803"],
+ Cell[BoxData[
+  RowBox[{"MakeMesh", "[", 
+   RowBox[{
+    StyleBox["vl", "TI"], ","}], "]"}]], "InlineFormula",ExpressionUUID->
+  "7cb533b1-25d7-453a-85e2-d3467d2ca78a"],
+ " \[LineSeparator]converts a 2D array of 3D points ",
+ StyleBox["vl", "TI"],
+ " into a list of finite quadrilateral vertex lists."
+}], "Usage",
+ CellID->10069,ExpressionUUID->"db62d6a0-851e-4ffc-a2bf-761d0b887e68"],
+
+Cell[TextData[{
+ "Quadrilaterals containing any non-real or non-finite vertex (such as ",
+ Cell[BoxData[
+  ButtonBox["Indeterminate",
+   BaseStyle->"Link"]], "InlineFormula",ExpressionUUID->
+  "ba53b9ad-2978-4ba9-b7df-6fd14f376cb7"],
+ " or ",
+ Cell[BoxData[
+  ButtonBox["ComplexInfinity",
+   BaseStyle->"Link"]], "InlineFormula",ExpressionUUID->
+  "12bb66f9-def1-4c0c-ac75-f844850e7d0f"],
+ ") are automatically skipped."
+}], "Notes",
+ CellID->10070,ExpressionUUID->"4866c2d3-47ff-4656-a508-050f393b28aa"],
+
+Cell[TextData[{
+ "Returns ",
+ Cell[BoxData[
+  RowBox[{"{", "}"}]], "InlineFormula",ExpressionUUID->
+  "9301531c-7ebb-45df-bdc1-3c35bff75cf5"],
+ " when the grid has fewer than 2 rows or 2 columns."
+}], "Notes",
+ CellID->10071,ExpressionUUID->"0bfd65ac-6e77-47a4-984a-d96efd0c8f80"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Basic Examples", "PrimaryExamplesSection",
+ CellID->10084,ExpressionUUID->"536eea90-cd36-4915-b83c-07e374bde6f9"],
+
+Cell["Build quadrilateral vertex lists from a 3\[Times]4 point grid:", \
+"ExampleText",
+ CellID->10077,ExpressionUUID->"05bc3aa7-a63d-4c06-ac86-2d8f8cf9a60c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"grid", "=", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"i", ",", "j", ",", 
+       RowBox[{"0.2`", " ", "i", " ", "j"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"i", ",", "3"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"j", ",", "4"}], "}"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{"Length", "[", 
+  RowBox[{"MakeMesh", "[", "grid", "]"}], "]"}]}], "Input",
+ CellLabel->"In[1]:=",
+ CellID->10078,ExpressionUUID->"1f7d825f-3fa8-427c-8371-2a1a0309c8cc"],
+
+Cell[BoxData["6"], "Output",
+ CellLabel->"Out[1]=",
+ CellID->10079,ExpressionUUID->"d70c2ae7-8abb-4cc7-b5a9-e4edc43d6fc6"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "d1fecfd1-8ac6-46df-bef1-73defaf9b0b2"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->10083,ExpressionUUID->"cd007cf6-8746-426c-996f-f5f0a11d16c4"],
+
+Cell["Verify that non-finite vertices are omitted cleanly:", "ExampleText",
+ CellID->10080,ExpressionUUID->"b360d132-01ea-4ac4-b339-2f6569adf629"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"grid", "=", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"i", ",", "j", ",", 
+       RowBox[{"If", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"i", "\[Equal]", "2"}], "&&", 
+          RowBox[{"j", "\[Equal]", "2"}]}], ",", "Indeterminate", ",", "0"}], 
+        "]"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"i", ",", "3"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"j", ",", "3"}], "}"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{"Length", "[", 
+  RowBox[{"MakeMesh", "[", "grid", "]"}], "]"}]}], "Input",
+ CellLabel->"In[1]:=",
+ CellID->10081,ExpressionUUID->"07437b78-7b4a-4dac-8c17-ff27ea7102ed"],
+
+Cell[BoxData["0"], "Output",
+ CellLabel->"Out[1]=",
+ CellID->10082,ExpressionUUID->"742e2489-97d2-4206-b8d4-05631664ab95"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["See Also", "SeeAlsoSection",
+ CellID->10085,ExpressionUUID->"eca98de2-3be5-4170-a978-e62b9a8386cf"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["MakePolygons",
+   BaseStyle->"Link",
+   ButtonData->"paclet:ArnoudBuzing/Calc4D/ref/MakePolygons"]], 
+  "InlineFormula",ExpressionUUID->"4e2517b7-c56f-46ea-a902-2c5c755eae1d"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[
+  ButtonBox["MakePolyhedrons",
+   BaseStyle->"Link",
+   ButtonData->"paclet:ArnoudBuzing/Calc4D/ref/MakePolyhedrons"]], 
+  "InlineFormula",ExpressionUUID->"5a1c7516-1626-4748-8efb-d8e0f7c5eed1"]
+}], "SeeAlso",
+ CellID->10086,ExpressionUUID->"64b83e03-2cc4-4ba0-b32d-833eb6090e7c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["More About", "MoreAboutSection",
+ CellID->10087,ExpressionUUID->"6be17dae-d743-4b33-962f-f7b574de90c2"],
+
+Cell[TextData[ButtonBox["Calc4D: 4D Visualization of Mappings",
+ BaseStyle->"Link",
+ ButtonData->"paclet:ArnoudBuzing/Calc4D/guide/Calc4D"]], "MoreAbout",
+ CellID->10088,ExpressionUUID->"719f7637-c66d-48f5-a906-5e34f7c4190f"]
+}, Open  ]]
+},
+WindowTitle->"MakeMesh",
+TaggingRules-><|
+ "Metadata" -> <|
+   "title" -> "MakeMesh", "uri" -> "ArnoudBuzing/Calc4D/ref/MakeMesh", 
+    "context" -> "ArnoudBuzing`Calc4D`", "paclet" -> "ArnoudBuzing/Calc4D", 
+    "type" -> "Symbol"|>|>,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"32f872c1-67a4-4b3e-93fe-18b1e99c65a6"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[598, 23, 112, 1, 70, "CategorizationSection",ExpressionUUID->"42443589-35ed-4b0d-a491-f1a2dc568837",
+ CellID->10072],
+Cell[713, 26, 130, 2, 70, "Categorization",ExpressionUUID->"ebadcac8-084f-4803-8831-4433098470d0",
+ CellID->10073],
+Cell[846, 30, 143, 2, 70, "Categorization",ExpressionUUID->"4cea2ad7-c2d0-45b4-8cce-012ad55b9745",
+ CellID->10074],
+Cell[992, 34, 140, 2, 70, "Categorization",ExpressionUUID->"a6a7712f-55fd-4b4a-b4ce-7ef3feac0a47",
+ CellID->10075],
+Cell[1135, 38, 148, 2, 70, "Categorization",ExpressionUUID->"e8aa6594-fead-4b16-ac84-55c4f27dfa4c",
+ CellID->10076]
+}, Closed]],
+Cell[CellGroupData[{
+Cell[1320, 45, 101, 1, 70, "ObjectName",ExpressionUUID->"b1ff7856-1064-43d8-b431-95b68ac1a1c4",
+ CellID->10068],
+Cell[1424, 48, 483, 11, 70, "Usage",ExpressionUUID->"db62d6a0-851e-4ffc-a2bf-761d0b887e68",
+ CellID->10069],
+Cell[1910, 61, 504, 13, 70, "Notes",ExpressionUUID->"4866c2d3-47ff-4656-a508-050f393b28aa",
+ CellID->10070],
+Cell[2417, 76, 280, 7, 70, "Notes",ExpressionUUID->"0bfd65ac-6e77-47a4-984a-d96efd0c8f80",
+ CellID->10071]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2734, 88, 119, 1, 70, "PrimaryExamplesSection",ExpressionUUID->"536eea90-cd36-4915-b83c-07e374bde6f9",
+ CellID->10084],
+Cell[2856, 91, 158, 2, 70, "ExampleText",ExpressionUUID->"05bc3aa7-a63d-4c06-ac86-2d8f8cf9a60c",
+ CellID->10077],
+Cell[CellGroupData[{
+Cell[3039, 97, 525, 15, 70, "Input",ExpressionUUID->"1f7d825f-3fa8-427c-8371-2a1a0309c8cc",
+ CellID->10078],
+Cell[3567, 114, 122, 2, 70, "Output",ExpressionUUID->"d70c2ae7-8abb-4cc7-b5a9-e4edc43d6fc6",
+ CellID->10079]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3726, 121, 238, 5, 70, "ExampleDelimiter",ExpressionUUID->"cd007cf6-8746-426c-996f-f5f0a11d16c4",
+ CellID->10083],
+Cell[3967, 128, 146, 1, 70, "ExampleText",ExpressionUUID->"b360d132-01ea-4ac4-b339-2f6569adf629",
+ CellID->10080],
+Cell[CellGroupData[{
+Cell[4138, 133, 685, 20, 70, "Input",ExpressionUUID->"07437b78-7b4a-4dac-8c17-ff27ea7102ed",
+ CellID->10081],
+Cell[4826, 155, 122, 2, 70, "Output",ExpressionUUID->"742e2489-97d2-4206-b8d4-05631664ab95",
+ CellID->10082]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5009, 164, 105, 1, 70, "SeeAlsoSection",ExpressionUUID->"eca98de2-3be5-4170-a978-e62b9a8386cf",
+ CellID->10085],
+Cell[5117, 167, 576, 13, 70, "SeeAlso",ExpressionUUID->"64b83e03-2cc4-4ba0-b32d-833eb6090e7c",
+ CellID->10086]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5730, 185, 109, 1, 70, "MoreAboutSection",ExpressionUUID->"6be17dae-d743-4b33-962f-f7b574de90c2",
+ CellID->10087],
+Cell[5842, 188, 225, 3, 70, "MoreAbout",ExpressionUUID->"719f7637-c66d-48f5-a906-5e34f7c4190f",
+ CellID->10088]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

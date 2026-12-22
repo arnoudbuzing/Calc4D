@@ -1,0 +1,354 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     14091,        345]
+NotebookOptionsPosition[     11538,        283]
+NotebookOutlinePosition[     12183,        304]
+CellTagsIndexPosition[     12140,        301]
+WindowTitle->MakePolygons
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Metadata", "CategorizationSection",
+ CellID->10092,ExpressionUUID->"b521e6c9-d769-4af0-a99c-bffd506ce88a"],
+
+Cell["Symbol", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->10093,ExpressionUUID->"50a27e47-c213-439f-96c2-59c1c3861339"],
+
+Cell["ArnoudBuzing/Calc4D", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->10094,ExpressionUUID->"2df44de7-f8b7-4a03-9a80-9aa599e5082d"],
+
+Cell["ArnoudBuzing`Calc4D`", "Categorization",
+ CellLabel->"Context",
+ CellID->10095,ExpressionUUID->"2313b810-0bf9-4196-8ff8-fa4922981753"],
+
+Cell["ArnoudBuzing/Calc4D/ref/MakePolygons", "Categorization",
+ CellLabel->"URI",
+ CellID->10096,ExpressionUUID->"7d06b70e-3fe4-4ebc-a41f-c489c8f20307"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["MakePolygons", "ObjectName",
+ CellID->10089,ExpressionUUID->"621eb98e-abb3-4bb7-8304-a6f93d6fdd34"],
+
+Cell[TextData[{
+ Cell["   ", "ModInfo",ExpressionUUID->"ce3c8565-b4d5-4fbf-a3fe-79792c046a73"],
+ Cell[BoxData[
+  RowBox[{"MakePolygons", "[", 
+   RowBox[{
+    StyleBox["vl", "TI"], ","}], "]"}]], "InlineFormula",ExpressionUUID->
+  "0e2af2d1-f355-478d-8340-b66f5b3478e6"],
+ " \[LineSeparator]converts a 2D array of 3D points ",
+ StyleBox["vl", "TI"],
+ " into a list of ",
+ Cell[BoxData[
+  ButtonBox["Polygon",
+   BaseStyle->"Link"]], "InlineFormula",ExpressionUUID->
+  "0691f9dd-3f79-434a-bf4e-1be6542f62d9"],
+ " primitives."
+}], "Usage",
+ CellID->10090,ExpressionUUID->"fa66748c-ef22-4359-899b-49ca7f21851a"],
+
+Cell[TextData[{
+ "Delegates directly to ",
+ Cell[BoxData[
+  ButtonBox["MakeMesh",
+   BaseStyle->"Link",
+   ButtonData->"paclet:ArnoudBuzing/Calc4D/ref/MakeMesh"]], "InlineFormula",
+  ExpressionUUID->"40c84e8e-e870-4360-9b18-09fcaacd3e8e"],
+ " and wraps each finite quadrilateral in ",
+ Cell[BoxData[
+  ButtonBox["Polygon",
+   BaseStyle->"Link"]], "InlineFormula",ExpressionUUID->
+  "6a24813c-b5b3-4af7-add7-c4219c268bd3"],
+ "."
+}], "Notes",
+ CellID->10091,ExpressionUUID->"90c0009f-f28e-4339-94c0-dfeeba14ef3f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Basic Examples", "PrimaryExamplesSection",
+ CellID->10100,ExpressionUUID->"27ba6378-9912-4d12-9bee-a722d1840f56"],
+
+Cell["Render a saddle surface grid with MakePolygons:", "ExampleText",
+ CellID->10097,ExpressionUUID->"6ddbcbae-86cf-4b90-b7b1-11c8a750aa47"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"grid", "=", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"x", ",", "y", ",", 
+       RowBox[{"x", " ", "y"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "1"}], ",", "1", ",", "0.25`"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", 
+       RowBox[{"-", "1"}], ",", "1", ",", "0.25`"}], "}"}]}], "]"}]}], 
+  ";"}], "\n", 
+ Graphics3DBox[{LightBlue, 
+   ArnoudBuzing`Calc4D`MakePolygons[$CellContext`grid]},
+  Lighting->"Neutral"]}], "Input",
+ CellLabel->"In[1]:=",
+ CellID->10098,ExpressionUUID->"4a7f012d-a463-4328-aaaf-9975d9e8ec3b"],
+
+Cell[BoxData[
+ Graphics3DBox[
+  {RGBColor[0.87, 0.94, 1], 
+   Polygon3DBox[{{-1., -1., 1.}, {-1., -0.75, 0.75}, {-0.75, -0.75, 
+    0.5625}, {-0.75, -1., 0.75}}], 
+   Polygon3DBox[{{-1., -0.75, 0.75}, {-1., -0.5, 0.5}, {-0.75, -0.5, 
+    0.375}, {-0.75, -0.75, 0.5625}}], 
+   Polygon3DBox[{{-1., -0.5, 0.5}, {-1., -0.25, 0.25}, {-0.75, -0.25, 
+    0.1875}, {-0.75, -0.5, 0.375}}], 
+   Polygon3DBox[{{-1., -0.25, 0.25}, {-1., 0., 0.}, {-0.75, 0., 
+    0.}, {-0.75, -0.25, 0.1875}}], 
+   Polygon3DBox[{{-1., 0., 0.}, {-1., 0.25, -0.25}, {-0.75, 
+    0.25, -0.1875}, {-0.75, 0., 0.}}], 
+   Polygon3DBox[{{-1., 0.25, -0.25}, {-1., 0.5, -0.5}, {-0.75, 
+    0.5, -0.375}, {-0.75, 0.25, -0.1875}}], 
+   Polygon3DBox[{{-1., 0.5, -0.5}, {-1., 0.75, -0.75}, {-0.75, 
+    0.75, -0.5625}, {-0.75, 0.5, -0.375}}], 
+   Polygon3DBox[{{-1., 0.75, -0.75}, {-1., 1., -1.}, {-0.75, 
+    1., -0.75}, {-0.75, 0.75, -0.5625}}], 
+   Polygon3DBox[{{-0.75, -1., 0.75}, {-0.75, -0.75, 0.5625}, {-0.5, -0.75, 
+    0.375}, {-0.5, -1., 0.5}}], 
+   Polygon3DBox[{{-0.75, -0.75, 0.5625}, {-0.75, -0.5, 0.375}, {-0.5, -0.5, 
+    0.25}, {-0.5, -0.75, 0.375}}], 
+   Polygon3DBox[{{-0.75, -0.5, 0.375}, {-0.75, -0.25, 0.1875}, {-0.5, -0.25, 
+    0.125}, {-0.5, -0.5, 0.25}}], 
+   Polygon3DBox[{{-0.75, -0.25, 0.1875}, {-0.75, 0., 0.}, {-0.5, 0., 
+    0.}, {-0.5, -0.25, 0.125}}], 
+   Polygon3DBox[{{-0.75, 0., 0.}, {-0.75, 0.25, -0.1875}, {-0.5, 
+    0.25, -0.125}, {-0.5, 0., 0.}}], 
+   Polygon3DBox[{{-0.75, 0.25, -0.1875}, {-0.75, 0.5, -0.375}, {-0.5, 
+    0.5, -0.25}, {-0.5, 0.25, -0.125}}], 
+   Polygon3DBox[{{-0.75, 0.5, -0.375}, {-0.75, 0.75, -0.5625}, {-0.5, 
+    0.75, -0.375}, {-0.5, 0.5, -0.25}}], 
+   Polygon3DBox[{{-0.75, 0.75, -0.5625}, {-0.75, 1., -0.75}, {-0.5, 
+    1., -0.5}, {-0.5, 0.75, -0.375}}], 
+   Polygon3DBox[{{-0.5, -1., 0.5}, {-0.5, -0.75, 0.375}, {-0.25, -0.75, 
+    0.1875}, {-0.25, -1., 0.25}}], 
+   Polygon3DBox[{{-0.5, -0.75, 0.375}, {-0.5, -0.5, 0.25}, {-0.25, -0.5, 
+    0.125}, {-0.25, -0.75, 0.1875}}], 
+   Polygon3DBox[{{-0.5, -0.5, 0.25}, {-0.5, -0.25, 0.125}, {-0.25, -0.25, 
+    0.0625}, {-0.25, -0.5, 0.125}}], 
+   Polygon3DBox[{{-0.5, -0.25, 0.125}, {-0.5, 0., 0.}, {-0.25, 0., 
+    0.}, {-0.25, -0.25, 0.0625}}], 
+   Polygon3DBox[{{-0.5, 0., 0.}, {-0.5, 0.25, -0.125}, {-0.25, 
+    0.25, -0.0625}, {-0.25, 0., 0.}}], 
+   Polygon3DBox[{{-0.5, 0.25, -0.125}, {-0.5, 0.5, -0.25}, {-0.25, 
+    0.5, -0.125}, {-0.25, 0.25, -0.0625}}], 
+   Polygon3DBox[{{-0.5, 0.5, -0.25}, {-0.5, 0.75, -0.375}, {-0.25, 
+    0.75, -0.1875}, {-0.25, 0.5, -0.125}}], 
+   Polygon3DBox[{{-0.5, 0.75, -0.375}, {-0.5, 1., -0.5}, {-0.25, 
+    1., -0.25}, {-0.25, 0.75, -0.1875}}], 
+   Polygon3DBox[{{-0.25, -1., 0.25}, {-0.25, -0.75, 0.1875}, {0., -0.75, 
+    0.}, {0., -1., 0.}}], 
+   Polygon3DBox[{{-0.25, -0.75, 0.1875}, {-0.25, -0.5, 0.125}, {0., -0.5, 
+    0.}, {0., -0.75, 0.}}], 
+   Polygon3DBox[{{-0.25, -0.5, 0.125}, {-0.25, -0.25, 0.0625}, {0., -0.25, 
+    0.}, {0., -0.5, 0.}}], 
+   Polygon3DBox[{{-0.25, -0.25, 0.0625}, {-0.25, 0., 0.}, {0., 0., 0.}, {
+    0., -0.25, 0.}}], 
+   Polygon3DBox[{{-0.25, 0., 0.}, {-0.25, 0.25, -0.0625}, {0., 0.25, 0.}, {0.,
+     0., 0.}}], 
+   Polygon3DBox[{{-0.25, 0.25, -0.0625}, {-0.25, 0.5, -0.125}, {0., 0.5, 
+    0.}, {0., 0.25, 0.}}], 
+   Polygon3DBox[{{-0.25, 0.5, -0.125}, {-0.25, 0.75, -0.1875}, {0., 0.75, 
+    0.}, {0., 0.5, 0.}}], 
+   Polygon3DBox[{{-0.25, 0.75, -0.1875}, {-0.25, 1., -0.25}, {0., 1., 0.}, {
+    0., 0.75, 0.}}], 
+   Polygon3DBox[{{0., -1., 0.}, {0., -0.75, 0.}, {0.25, -0.75, -0.1875}, {
+    0.25, -1., -0.25}}], 
+   Polygon3DBox[{{0., -0.75, 0.}, {0., -0.5, 0.}, {0.25, -0.5, -0.125}, {
+    0.25, -0.75, -0.1875}}], 
+   Polygon3DBox[{{0., -0.5, 0.}, {0., -0.25, 0.}, {0.25, -0.25, -0.0625}, {
+    0.25, -0.5, -0.125}}], 
+   Polygon3DBox[{{0., -0.25, 0.}, {0., 0., 0.}, {0.25, 0., 0.}, {
+    0.25, -0.25, -0.0625}}], 
+   Polygon3DBox[{{0., 0., 0.}, {0., 0.25, 0.}, {0.25, 0.25, 0.0625}, {0.25, 
+    0., 0.}}], 
+   Polygon3DBox[{{0., 0.25, 0.}, {0., 0.5, 0.}, {0.25, 0.5, 0.125}, {0.25, 
+    0.25, 0.0625}}], 
+   Polygon3DBox[{{0., 0.5, 0.}, {0., 0.75, 0.}, {0.25, 0.75, 0.1875}, {0.25, 
+    0.5, 0.125}}], 
+   Polygon3DBox[{{0., 0.75, 0.}, {0., 1., 0.}, {0.25, 1., 0.25}, {0.25, 0.75, 
+    0.1875}}], 
+   Polygon3DBox[{{0.25, -1., -0.25}, {0.25, -0.75, -0.1875}, {
+    0.5, -0.75, -0.375}, {0.5, -1., -0.5}}], 
+   Polygon3DBox[{{0.25, -0.75, -0.1875}, {0.25, -0.5, -0.125}, {
+    0.5, -0.5, -0.25}, {0.5, -0.75, -0.375}}], 
+   Polygon3DBox[{{0.25, -0.5, -0.125}, {0.25, -0.25, -0.0625}, {
+    0.5, -0.25, -0.125}, {0.5, -0.5, -0.25}}], 
+   Polygon3DBox[{{0.25, -0.25, -0.0625}, {0.25, 0., 0.}, {0.5, 0., 0.}, {
+    0.5, -0.25, -0.125}}], 
+   Polygon3DBox[{{0.25, 0., 0.}, {0.25, 0.25, 0.0625}, {0.5, 0.25, 0.125}, {
+    0.5, 0., 0.}}], 
+   Polygon3DBox[{{0.25, 0.25, 0.0625}, {0.25, 0.5, 0.125}, {0.5, 0.5, 0.25}, {
+    0.5, 0.25, 0.125}}], 
+   Polygon3DBox[{{0.25, 0.5, 0.125}, {0.25, 0.75, 0.1875}, {0.5, 0.75, 
+    0.375}, {0.5, 0.5, 0.25}}], 
+   Polygon3DBox[{{0.25, 0.75, 0.1875}, {0.25, 1., 0.25}, {0.5, 1., 0.5}, {0.5,
+     0.75, 0.375}}], 
+   Polygon3DBox[{{0.5, -1., -0.5}, {0.5, -0.75, -0.375}, {
+    0.75, -0.75, -0.5625}, {0.75, -1., -0.75}}], 
+   Polygon3DBox[{{0.5, -0.75, -0.375}, {0.5, -0.5, -0.25}, {
+    0.75, -0.5, -0.375}, {0.75, -0.75, -0.5625}}], 
+   Polygon3DBox[{{0.5, -0.5, -0.25}, {0.5, -0.25, -0.125}, {
+    0.75, -0.25, -0.1875}, {0.75, -0.5, -0.375}}], 
+   Polygon3DBox[{{0.5, -0.25, -0.125}, {0.5, 0., 0.}, {0.75, 0., 0.}, {
+    0.75, -0.25, -0.1875}}], 
+   Polygon3DBox[{{0.5, 0., 0.}, {0.5, 0.25, 0.125}, {0.75, 0.25, 0.1875}, {
+    0.75, 0., 0.}}], 
+   Polygon3DBox[{{0.5, 0.25, 0.125}, {0.5, 0.5, 0.25}, {0.75, 0.5, 0.375}, {
+    0.75, 0.25, 0.1875}}], 
+   Polygon3DBox[{{0.5, 0.5, 0.25}, {0.5, 0.75, 0.375}, {0.75, 0.75, 0.5625}, {
+    0.75, 0.5, 0.375}}], 
+   Polygon3DBox[{{0.5, 0.75, 0.375}, {0.5, 1., 0.5}, {0.75, 1., 0.75}, {0.75, 
+    0.75, 0.5625}}], 
+   Polygon3DBox[{{0.75, -1., -0.75}, {0.75, -0.75, -0.5625}, {
+    1., -0.75, -0.75}, {1., -1., -1.}}], 
+   Polygon3DBox[{{0.75, -0.75, -0.5625}, {0.75, -0.5, -0.375}, {
+    1., -0.5, -0.5}, {1., -0.75, -0.75}}], 
+   Polygon3DBox[{{0.75, -0.5, -0.375}, {0.75, -0.25, -0.1875}, {
+    1., -0.25, -0.25}, {1., -0.5, -0.5}}], 
+   Polygon3DBox[{{0.75, -0.25, -0.1875}, {0.75, 0., 0.}, {1., 0., 0.}, {
+    1., -0.25, -0.25}}], 
+   Polygon3DBox[{{0.75, 0., 0.}, {0.75, 0.25, 0.1875}, {1., 0.25, 0.25}, {1., 
+    0., 0.}}], 
+   Polygon3DBox[{{0.75, 0.25, 0.1875}, {0.75, 0.5, 0.375}, {1., 0.5, 0.5}, {
+    1., 0.25, 0.25}}], 
+   Polygon3DBox[{{0.75, 0.5, 0.375}, {0.75, 0.75, 0.5625}, {1., 0.75, 0.75}, {
+    1., 0.5, 0.5}}], 
+   Polygon3DBox[{{0.75, 0.75, 0.5625}, {0.75, 1., 0.75}, {1., 1., 1.}, {1., 
+    0.75, 0.75}}]},
+  Lighting->"Neutral"]], "Output",
+ CellLabel->"Out[1]=",
+ CellID->10099,ExpressionUUID->"12ede4de-4a90-4f38-a175-c059fddfac2c"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["See Also", "SeeAlsoSection",
+ CellID->10101,ExpressionUUID->"e76f6339-a6e0-4680-a941-306b4e450263"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["MakeMesh",
+   BaseStyle->"Link",
+   ButtonData->"paclet:ArnoudBuzing/Calc4D/ref/MakeMesh"]], "InlineFormula",
+  ExpressionUUID->"f7018625-fdfa-47f8-8251-cc024a4c3634"],
+ StyleBox[" \[FilledVerySmallSquare] ", "InlineSeparator"],
+ Cell[BoxData[
+  ButtonBox["MakePolyhedrons",
+   BaseStyle->"Link",
+   ButtonData->"paclet:ArnoudBuzing/Calc4D/ref/MakePolyhedrons"]], 
+  "InlineFormula",ExpressionUUID->"deade59b-a930-410e-902f-05a18d73ab91"]
+}], "SeeAlso",
+ CellID->10102,ExpressionUUID->"05fc77a9-0a0b-40d2-8659-326b8a886148"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["More About", "MoreAboutSection",
+ CellID->10103,ExpressionUUID->"c58f96b7-253e-4506-be60-2406f8bb26e9"],
+
+Cell[TextData[ButtonBox["Calc4D: 4D Visualization of Mappings",
+ BaseStyle->"Link",
+ ButtonData->"paclet:ArnoudBuzing/Calc4D/guide/Calc4D"]], "MoreAbout",
+ CellID->10104,ExpressionUUID->"e54482d3-58a0-473b-9cfc-89f257f51c92"]
+}, Open  ]]
+},
+WindowTitle->"MakePolygons",
+TaggingRules-><|
+ "Metadata" -> <|
+   "title" -> "MakePolygons", "uri" -> "ArnoudBuzing/Calc4D/ref/MakePolygons",
+     "context" -> "ArnoudBuzing`Calc4D`", "paclet" -> "ArnoudBuzing/Calc4D", 
+    "type" -> "Symbol"|>|>,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"32f872c1-67a4-4b3e-93fe-18b1e99c65a6"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[602, 23, 112, 1, 70, "CategorizationSection",ExpressionUUID->"b521e6c9-d769-4af0-a99c-bffd506ce88a",
+ CellID->10092],
+Cell[717, 26, 130, 2, 70, "Categorization",ExpressionUUID->"50a27e47-c213-439f-96c2-59c1c3861339",
+ CellID->10093],
+Cell[850, 30, 143, 2, 70, "Categorization",ExpressionUUID->"2df44de7-f8b7-4a03-9a80-9aa599e5082d",
+ CellID->10094],
+Cell[996, 34, 140, 2, 70, "Categorization",ExpressionUUID->"2313b810-0bf9-4196-8ff8-fa4922981753",
+ CellID->10095],
+Cell[1139, 38, 152, 2, 70, "Categorization",ExpressionUUID->"7d06b70e-3fe4-4ebc-a41f-c489c8f20307",
+ CellID->10096]
+}, Closed]],
+Cell[CellGroupData[{
+Cell[1328, 45, 105, 1, 70, "ObjectName",ExpressionUUID->"621eb98e-abb3-4bb7-8304-a6f93d6fdd34",
+ CellID->10089],
+Cell[1436, 48, 608, 16, 70, "Usage",ExpressionUUID->"fa66748c-ef22-4359-899b-49ca7f21851a",
+ CellID->10090],
+Cell[2047, 66, 511, 14, 70, "Notes",ExpressionUUID->"90c0009f-f28e-4339-94c0-dfeeba14ef3f",
+ CellID->10091]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2595, 85, 119, 1, 70, "PrimaryExamplesSection",ExpressionUUID->"27ba6378-9912-4d12-9bee-a722d1840f56",
+ CellID->10100],
+Cell[2717, 88, 141, 1, 70, "ExampleText",ExpressionUUID->"6ddbcbae-86cf-4b90-b7b1-11c8a750aa47",
+ CellID->10097],
+Cell[CellGroupData[{
+Cell[2883, 93, 644, 19, 70, "Input",ExpressionUUID->"4a7f012d-a463-4328-aaaf-9975d9e8ec3b",
+ CellID->10098],
+Cell[3530, 114, 6893, 133, 70, "Output",ExpressionUUID->"12ede4de-4a90-4f38-a175-c059fddfac2c",
+ CellID->10099]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[10472, 253, 105, 1, 70, "SeeAlsoSection",ExpressionUUID->"e76f6339-a6e0-4680-a941-306b4e450263",
+ CellID->10101],
+Cell[10580, 256, 568, 13, 70, "SeeAlso",ExpressionUUID->"05fc77a9-0a0b-40d2-8659-326b8a886148",
+ CellID->10102]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[11185, 274, 109, 1, 70, "MoreAboutSection",ExpressionUUID->"c58f96b7-253e-4506-be60-2406f8bb26e9",
+ CellID->10103],
+Cell[11297, 277, 225, 3, 70, "MoreAbout",ExpressionUUID->"e54482d3-58a0-473b-9cfc-89f257f51c92",
+ CellID->10104]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
