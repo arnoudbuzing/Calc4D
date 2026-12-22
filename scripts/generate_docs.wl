@@ -6,11 +6,15 @@ Needs["ArnoudBuzing`Calc4D`"];
 pacletDir = FileNameJoin[{Directory[], "Calc4D"}];
 symDir = FileNameJoin[{pacletDir, "Documentation", "English", "ReferencePages", "Symbols"}];
 guideDir = FileNameJoin[{pacletDir, "Documentation", "English", "Guides"}];
+tutDir = FileNameJoin[{pacletDir, "Documentation", "English", "Tutorials"}];
 
 Do[
   If[!DirectoryQ[d], CreateDirectory[d, CreateIntermediateDirectories -> True]],
-  {d, {symDir, guideDir}}
+  {d, {symDir, guideDir, tutDir}}
 ];
+
+tutURI = "ArnoudBuzing/Calc4D/tutorial/Visualizing4DCalculusWithCalc4D";
+tutTitle = "Visualizing 4D Calculus with Calc4D";
 
 $idCounter = 10000;
 nextID[] := ($idCounter += 1);
@@ -19,6 +23,7 @@ nextID[] := ($idCounter += 1);
 
 sysLink[name_String] := ButtonBox[name, BaseStyle -> "Link"];
 pacLink[name_String] := ButtonBox[name, BaseStyle -> "Link", ButtonData -> "paclet:ArnoudBuzing/Calc4D/ref/" <> name];
+tutLink[] := ButtonBox[tutTitle, BaseStyle -> "Link", ButtonData -> "paclet:" <> tutURI];
 ti[name_String] := StyleBox[name, "TI"];
 inlineF[box_] := Cell[BoxData[box], "InlineFormula"];
 commaJoin[args_List] := If[args === {}, {}, Drop[Flatten[Map[{#, ",", " "} &, args], 1], -2]];
@@ -147,6 +152,13 @@ makeSeeAlso[syms_List] := Cell[
   }, Open]
 ];
 
+makeTechNotes[] := Cell[
+  CellGroupData[{
+    Cell["Tech Notes", "TechNotesSection", CellID -> nextID[]],
+    Cell[TextData[tutLink[]], "Tutorials", CellID -> nextID[]]
+  }, Open]
+];
+
 makeMoreAbout[] := Cell[
   CellGroupData[{
     Cell["More About", "MoreAboutSection", CellID -> nextID[]],
@@ -191,6 +203,7 @@ writeSymbolPage[spec_Association] := Module[
         objectGroup,
         makeExamplesSection[examples],
         makeSeeAlso[seeAlso],
+        makeTechNotes[],
         makeMoreAbout[]
       }, Open]
     ]
@@ -634,6 +647,11 @@ guideNB = Notebook[
         }, Open]],
 
         Cell[CellGroupData[{
+          Cell["Tech Notes", "GuideTutorialsSection", CellID -> nextID[]],
+          Cell[TextData[tutLink[]], "GuideTutorial", CellID -> nextID[]]
+        }, Open]],
+
+        Cell[CellGroupData[{
           Cell["Citation", "GuideFunctionsSection", CellID -> nextID[]],
           Cell[
             "If you use this package, please cite: Ipanaqu\[EAcute]-Chero, R., Velezmoro-Le\[OAcute]n, R., Correa-Erazo, S. B., Jim\[EAcute]nez-Vilcherrez, J. K., Navarro-Garrido, A. F. (2026). Calc4D: A Mathematica package for interactive 4D visualization of limits, derivatives and integrals for mappings. SoftwareX.",
@@ -684,4 +702,345 @@ guideNB = Notebook[
 guidePath = FileNameJoin[{guideDir, "Calc4D.nb"}];
 Export[guidePath, guideNB, "NB"];
 Print["Wrote ", guidePath];
-Print["Documentation generation complete: ", Length[symbolSpecs], " symbol pages + 1 guide page."];
+
+(* ── Tech Note (Tutorial): Visualizing 4D Calculus with Calc4D ── *)
+
+tutText[parts_] := Cell[TextData[asParts[parts]], "Text", CellID -> nextID[]];
+tutCaption[parts_] := Cell[TextData[asParts[parts]], "MathCaption", CellID -> nextID[]];
+tutSection[title_String, body_List] := Cell[
+  CellGroupData[
+    Prepend[body, Cell[title, "Section", CellID -> nextID[]]],
+    Open
+  ]
+];
+
+$tutLineNum = 0;
+tutExample[caption_, code_String] := Module[{heldExpr, heldList, lineBoxes, inBoxes, res, outBoxes},
+  $tutLineNum += 1;
+  heldExpr = ToExpression[code, InputForm, HoldComplete];
+  heldList = List @@ Map[HoldComplete, heldExpr];
+  lineBoxes = Map[Replace[#, HoldComplete[e_] :> MakeBoxes[e, StandardForm]] &, heldList];
+  inBoxes = If[Length[lineBoxes] === 1, First[lineBoxes], RowBox[Riffle[lineBoxes, "\n"]]];
+  res = Quiet[Last[Map[ReleaseHold, heldList]]];
+  outBoxes = ToBoxes[res, StandardForm];
+  Sequence[
+    tutCaption[caption],
+    Cell[
+      CellGroupData[{
+        Cell[BoxData[inBoxes], "Input", CellLabel -> "In[" <> ToString[$tutLineNum] <> "]:=", CellID -> nextID[]],
+        Cell[BoxData[outBoxes], "Output", CellLabel -> "Out[" <> ToString[$tutLineNum] <> "]=", CellID -> nextID[]]
+      }, Open]
+    ]
+  ]
+];
+
+tutNB = Notebook[
+  {
+    makeCategorization["Tutorial", tutURI],
+    Cell[
+      CellGroupData[{
+        Cell[tutTitle, "Title", CellID -> nextID[]],
+        Cell[
+          "A first-year calculus and linear algebra introduction to visualizing 4-dimensional mappings, rotations, projections, complex surfaces, and solids with the Calc4D paclet.",
+          "TutorialAbstract",
+          CellID -> nextID[]
+        ],
+
+        tutSection["1. Why Calculus Needs Four Dimensions", {
+          tutText[{
+            "In single-variable calculus, a real function ",
+            inlineF[RowBox[{ti["f"], ":", " ", "\[DoubleStruckCapitalR]", " -> ", "\[DoubleStruckCapitalR]"}]],
+            " has a graph of pairs ",
+            inlineF[RowBox[{"(", ti["x"], ",", " ", RowBox[{ti["f"], "[", ti["x"], "]"}], ")"}]],
+            " living in ", inlineF["\[DoubleStruckCapitalR]^2"], " (1 input + 1 output = 2 dimensions). In multivariable calculus, a surface ",
+            inlineF[RowBox[{ti["f"], ":", " ", "\[DoubleStruckCapitalR]^2", " -> ", "\[DoubleStruckCapitalR]"}]],
+            " needs ", inlineF["2 + 1 = 3"], " dimensions, which fits comfortably inside a 3D plot."
+          }],
+          tutText[{
+            "As soon as we step up one dimension—either to a complex function ",
+            inlineF[RowBox[{ti["f"], ":", " ", "\[DoubleStruckCapitalC]", " -> ", "\[DoubleStruckCapitalC]"}]],
+            " (2 real inputs + 2 real outputs = 4) or a scalar field on space ",
+            inlineF[RowBox[{ti["f"], ":", " ", "\[DoubleStruckCapitalR]^3", " -> ", "\[DoubleStruckCapitalR]"}]],
+            " (3 real inputs + 1 real output = 4)—the complete graph lives in ",
+            inlineF["\[DoubleStruckCapitalR]^4"],
+            ". Calc4D solves this the same way an artist draws a 3D cube on a flat 2D sheet of paper: first rotate the object inside 4D space so you can view it from every angle, then project the rotated 4D coordinates down into 3D."
+          }],
+          tutExample[
+            "Load the Calc4D paclet and list all 12 exported functions:",
+            "Needs[\"ArnoudBuzing`Calc4D`\"];\nNames[\"ArnoudBuzing`Calc4D`*\"]"
+          ]
+        }],
+
+        tutSection["2. Rotations in Four Dimensions: SO(4)", {
+          tutText[{
+            "A common surprise when moving from 3D to 4D is that objects do not rotate around a single line (axis); they rotate within a ",
+            StyleBox["2-dimensional plane", FontSlant -> "Italic"],
+            ". In 3D there are ",
+            inlineF[RowBox[{sysCall["Binomial", {"3", "2"}], " = ", "3"}]],
+            " coordinate planes (xy, xz, yz), giving the 3 familiar rotation angles. In 4D there are ",
+            inlineF[RowBox[{sysCall["Binomial", {"4", "2"}], " = ", "6"}]],
+            " coordinate planes: ", StyleBox["xy, xz, xw, yz, yw,", FontSlant -> "Italic"], " and ", StyleBox["zw", FontSlant -> "Italic"], "."
+          }],
+          tutText[{
+            "Mathematically, a pure rotation belongs to the special orthogonal group ",
+            inlineF["SO(4)"],
+            "—the set of all 4\[Times]4 real matrices ", ti["R"], " that preserve lengths and angles (",
+            inlineF[RowBox[{SuperscriptBox["R", "T"], "R", " == ", SubscriptBox["I", "4"]}]],
+            ") and preserve handedness/orientation (",
+            inlineF[RowBox[{sysCall["Det", {"R"}], " == ", "1"}]],
+            "). ", inlineF[pacLink["RotationMatrix4D"]],
+            " multiplies the six elementary plane rotations in the order (xy, xz, xw, yz, yw, zw)."
+          }],
+          tutExample[
+            {"Build an SO(4) rotation matrix from six angles and verify ", inlineF[RowBox[{SuperscriptBox["R", "T"], "R", " = ", SubscriptBox["I", "4"]}]], " and ", inlineF[RowBox[{sysCall["Det", {"R"}], " = ", "1"}]], ":"},
+            "r4 = RotationMatrix4D[{Pi/4, Pi/3, Pi/6, 0, 0, 0}];\n{Chop[N[Transpose[r4] . r4 - IdentityMatrix[4]]], Chop[N[Det[r4]]]}"
+          ],
+          tutExample[
+            "Exact angles stay exact; passing six separate arguments is equivalent to passing a list:",
+            "RotationMatrix4D[Pi/2, 0, 0, 0, 0, 0]"
+          ]
+        }],
+
+        tutSection["3. Projecting 4D to 3D and Drawing 4D Axes", {
+          tutText[{
+            "Once a point ", inlineF[RowBox[{"p", " = ", RowBox[{"(", RowBox[{"x", ",", " ", "y", ",", " ", "z", ",", " ", "w"}], ")"}]}]],
+            " is rotated inside 4D, we map it to 3D by multiplying by a 4\[Times]3 projection matrix ", ti["M"], ": ",
+            inlineF[RowBox[{RowBox[{"p", "\[CenterDot]", "M"}], " \[Element] ", "\[DoubleStruckCapitalR]^3"}]],
+            ". ", inlineF[pacLink["Project4D"]],
+            " handles single 4D real vectors, complex pairs ", inlineF[RowBox[{"{", RowBox[{"z", ",", " ", "w"}], "}"}]],
+            ", and whole arrays of points in one vectorized matrix multiply."
+          }],
+          tutText[{
+            "Calc4D provides three built-in projections (plus custom 4\[Times]3 matrices):"
+          }],
+          tutText[{
+            "\[Bullet] \"Axonometric\" (default): maps the first basis vector to ",
+            inlineF[RowBox[{RowBox[{"(", RowBox[{"-1", ",", " ", "-1", ",", " ", "-1"}], ")"}], "/", sysCall["Sqrt", {"3"}]}]],
+            " and leaves the other three as the standard 3D axes. Each axis has unit length, though the Gram matrix ",
+            inlineF[RowBox[{SuperscriptBox["M", "T"], "M", " = ", RowBox[{FractionBox["1", "3"], RowBox[{"(", RowBox[{"3", "I", " + ", "J"}], ")"}]}]}]],
+            " has singular values ", inlineF[RowBox[{sysCall["Sqrt", {"2"}], ",", " ", "1", ",", " ", "1"}]],
+            "—so it is a classic oblique/unit-axis axonometric view rather than strictly orthogonal."
+          }],
+          tutText[{
+            "\[Bullet] \"Tetrahedral\": places the four 4D basis directions toward the vertices of a regular tetrahedron, giving a true scaled orthogonal projection with ",
+            inlineF[RowBox[{SuperscriptBox["M", "T"], "M", " = ", RowBox[{FractionBox["4", "3"], "I"}]}]],
+            " and equal pairwise angles ", inlineF[RowBox[{sysCall["ArcCos", {RowBox[{"-", FractionBox["1", "3"]}]}], " \[TildeTilde] ", "109.47\[Degree]"}]], "."
+          }],
+          tutText[{
+            "\[Bullet] \"Orthographic\": simply drops the fourth coordinate, keeping ", inlineF[RowBox[{"(", RowBox[{"x", ",", " ", "y", ",", " ", "z"}], ")"}]], "."
+          }],
+          tutExample[
+            {"Compare how ", inlineF[pacLink["Project4D"]], " projects a 4D point and a complex pair across methods:"},
+            "{\n  Project4D[{1., 0., 0., 0.}, \"Axonometric\"],\n  Project4D[{1., 0., 0., 0.}, \"Tetrahedral\"],\n  Project4D[{1 + 2 I, 3 + 4 I}, \"Orthographic\"]\n}"
+          ],
+          tutText[{
+            "To keep track of which direction each 4D coordinate points after rotating, ",
+            inlineF[pacLink["Axes4D"]],
+            " generates 3D line and label primitives for the rotated 4D basis vectors. Styles passed via ",
+            inlineF[sysLink["AxesStyle"]],
+            " are scoped locally so directives like ", inlineF[sysLink["Dashed"]], " never leak onto other objects."
+          }],
+          tutExample[
+            {"Draw the rotated 4D coordinate frame with ", inlineF[pacLink["Axes4D"]], " using a tetrahedral projection:"},
+            "Graphics3D[\n  Axes4D[{1.2, 1.2, 1.2, 1.6}, RotationMatrix4D[{0.3, 0.2, 0.5, 0, 0, 0}],\n    AxesLabel -> {\"x\", \"y\", \"z\", \"w\"},\n    AxesStyle -> Directive[RGBColor[0.2, 0.4, 0.7], Dashed],\n    \"ProjectionMethod\" -> \"Tetrahedral\"],\n  Boxed -> False\n]"
+          ]
+        }],
+
+        tutSection["4. Complex Functions: f: \[DoubleStruckCapitalC] -> \[DoubleStruckCapitalC]", {
+          tutText[{
+            "A complex number ", inlineF[RowBox[{"z", " = ", RowBox[{"x", " + ", RowBox[{"i", " ", "y"}]}]}]],
+            " is already a pair of real numbers ", inlineF[RowBox[{"(", RowBox[{"x", ",", " ", "y"}], ")"}]],
+            ". Therefore, the graph of a complex function ",
+            inlineF[RowBox[{"w", " = ", RowBox[{"f", "[", "z", "]"}]}]],
+            " consists of 4-tuples ",
+            inlineF[RowBox[{"{", RowBox[{sysCall["Re", {"z"}], ",", " ", sysCall["Im", {"z"}], ",", " ", sysCall["Re", {"w"}], ",", " ", sysCall["Im", {"w"}]}], "}"}]],
+            "—a 2-dimensional surface curved inside 4-dimensional space."
+          }],
+          tutText[{
+            inlineF[pacLink["ComplexFunctionPlot"]],
+            " samples a rectangular region of the complex plane, rotates the resulting 4D surface in SO(4), and projects it to 3D. When ",
+            inlineF[strBox["RotationAngles"]], " is set to ", inlineF[sysLink["Automatic"]],
+            " (the default), it returns an interactive ", inlineF[sysLink["Manipulate"]],
+            " with six labeled plane sliders. Passing six explicit angles returns a static, composable ",
+            inlineF[sysLink["Graphics3D"]], "—used throughout this tutorial."
+          }],
+          tutText[{
+            "In first-year calculus, the derivative ", inlineF[RowBox[{ti["f"], "'", "[", SubscriptBox["z", "0"], "]"}]],
+            " gives the slope of the tangent line ",
+            inlineF[RowBox[{RowBox[{ti["f"], "[", SubscriptBox["z", "0"], "]"}], " + ", RowBox[{ti["f"], "'", "[", SubscriptBox["z", "0"], "]"}], RowBox[{"(", RowBox[{"z", " - ", SubscriptBox["z", "0"]}], ")"}]}]],
+            ". For a differentiable (holomorphic) complex function, that exact same formula defines a ",
+            StyleBox["2D tangent plane", FontSlant -> "Italic"], " touching the 4D surface at ",
+            inlineF[RowBox[{"(", RowBox[{SubscriptBox["z", "0"], ",", " ", RowBox[{ti["f"], "[", SubscriptBox["z", "0"], "]"}]}], ")"}]], "!"
+          }],
+          tutExample[
+            {"Plot ", inlineF[SuperscriptBox["z", "2"]], " together with its complex tangent plane at ", inlineF[RowBox[{SubscriptBox["z", "0"], " = ", "0.5 - 0.5 I"}]], ":"},
+            "fTut[z_] := z^2;\nz0Tut = 0.5 - 0.5 I;\nComplexFunctionPlot[\n  {fTut[z], fTut[z0Tut] + fTut'[z0Tut] * (z - z0Tut)},\n  {z, -1 - I, 1 + I},\n  PlotPoints -> {16, 16},\n  PlotStyle -> {Directive[RGBColor[0.23, 0.49, 0.77], Opacity[0.8]], Directive[RGBColor[0.90, 0.58, 0.15], Opacity[0.75]]},\n  \"ShowAxes\" -> True,\n  \"AxesLength\" -> 2,\n  \"RotationAngles\" -> {0.35, -0.25, 0.40, 0, 0, 0},\n  Epilog -> {Graphics3D[{Black, AbsolutePointSize[8], Point[{z0Tut, fTut[z0Tut]}]}]}\n]"
+          ],
+          tutText[{
+            "Passing a list of functions lets you explore multi-valued functions such as the two branches ",
+            inlineF[RowBox[{"{", RowBox[{sysCall["Sqrt", {"z"}], ",", " ", RowBox[{"-", sysCall["Sqrt", {"z"}]}]}], "}"}]],
+            " of the complex square root, which together form a famous Riemann surface that appears to intersect itself only because we are viewing a 3D shadow of a smooth 4D surface."
+          }],
+          tutExample[
+            "Visualize both branches of the complex square root in 4D:",
+            "ComplexFunctionPlot[\n  {Sqrt[z], -Sqrt[z]},\n  {z, -1.2 - 1.2 I, 1.2 + 1.2 I},\n  PlotPoints -> {18, 18},\n  PlotStyle -> {Directive[RGBColor[0.18, 0.45, 0.78], Opacity[0.72]], Directive[RGBColor[0.92, 0.50, 0.16], Opacity[0.72]]},\n  \"ShowAxes\" -> True,\n  \"AxesLength\" -> 2,\n  \"RotationAngles\" -> {0.55, 0.35, 0.65, 0.25, -0.35, 0.15}\n]"
+          ],
+          tutText[{
+            "To overlay 1D curves in 4D—such as the image of the unit circle under ",
+            inlineF[RowBox[{"f", "[", "z", "] = 1/", "z"}]],
+            " when studying Cauchy's contour integral—use ", inlineF[pacLink["Curve4D"]],
+            " inside ", inlineF[sysLink["Epilog"]],
+            ". Even when the sampling grid hits the pole at ", inlineF[RowBox[{"z", " = ", "0"}]],
+            ", Calc4D automatically omits non-finite quads so no ", inlineF[sysLink["ComplexInfinity"]], " errors occur."
+          }],
+          tutExample[
+            {"Plot ", inlineF["1/z"], " on an even grid with the lifted unit circle overlaid via ", inlineF[pacLink["Curve4D"]], ":"},
+            "ComplexFunctionPlot[\n  1/z,\n  {z, -1.5 - 1.5 I, 1.5 + 1.5 I},\n  PlotPoints -> {18, 18},\n  PlotStyle -> Directive[RGBColor[0.36, 0.52, 0.74], Opacity[0.65]],\n  PlotRange -> {{-3, 3}, {-3, 3}, {-3, 3}},\n  \"ShowAxes\" -> True,\n  \"AxesLength\" -> 2.2,\n  \"RotationAngles\" -> {0.3, 0.35, 0.2, 0, 0, 0},\n  Epilog -> {\n    Curve4D[{Exp[I * t], Exp[-I * t]}, {t, 0, 2 * Pi}, PlotStyle -> Directive[RGBColor[0.1, 0.25, 0.75], Thick]],\n    Graphics3D[Table[{Arrowheads[0.03], RGBColor[0.1, 0.65, 0.25], Arrow[{{Exp[I * t], Exp[-I * t]}, {Exp[I * t], Exp[-I * t] + 0.3 * I}}]}, {t, 0, 2 * Pi, Pi/6}]]\n  }\n]"
+          ]
+        }],
+
+        tutSection["5. Complex Parametric Surfaces: \[DoubleStruckCapitalC] -> \[DoubleStruckCapitalC]^2", {
+          tutText[{
+            "In calculus, a circle in the real plane is parameterized by ",
+            inlineF[RowBox[{"(", RowBox[{sysCall["Cos", {"t"}], ",", " ", sysCall["Sin", {"t"}]}], ")"}]],
+            " with ", inlineF[RowBox[{"t", " \[Element] ", "\[DoubleStruckCapitalR]"}]],
+            ". Replacing the real angle ", ti["t"], " with a complex number ", ti["z"],
+            " produces the complex unit circle ",
+            inlineF[RowBox[{"\[Alpha]", "[", "z", "] = ", RowBox[{"{", RowBox[{sysCall["Cos", {"z"}], ",", " ", sysCall["Sin", {"z"}]}], "}"}]}]],
+            " satisfying ",
+            inlineF[RowBox[{SuperscriptBox[sysCall["Cos", {"z"}], "2"], " + ", SuperscriptBox[sysCall["Sin", {"z"}], "2"], " = ", "1"}]],
+            "—a curved 2D surface embedded in ", inlineF["\[DoubleStruckCapitalC]^2 \[TildeEqual] \[DoubleStruckCapitalR]^4"], "!"
+          }],
+          tutText[{
+            inlineF[pacLink["ComplexParametricFunctionPlot"]],
+            " plots mappings ", inlineF[RowBox[{"{", RowBox[{SubscriptBox["f", "1"], ",", " ", SubscriptBox["f", "2"]}], "}"}]],
+            " directly in 4D, and ", inlineF[pacLink["RuledSurface4D"]],
+            " lets you overlay parametric 2D patches (such as the linear tangent plane ",
+            inlineF[RowBox[{RowBox[{"\[Alpha]", "[", SubscriptBox["z", "0"], "]"}], " + ", RowBox[{"(", RowBox[{"t", " + ", RowBox[{"i", " ", "s"}]}], ")"}], RowBox[{"\[Alpha]", "'", "[", SubscriptBox["z", "0"], "]"}]}]],
+            ") inside ", inlineF[sysLink["Epilog"]],
+            ". User options like ", inlineF[sysLink["PlotStyle"]], " and ", inlineF[sysLink["Mesh"]], " always override built-in defaults."
+          }],
+          tutExample[
+            {"Visualize the complex circle ", inlineF[RowBox[{"{", RowBox[{sysCall["Cos", {"z"}], ",", " ", sysCall["Sin", {"z"}]}], "}"}]], " with its tangent plane patch using ", inlineF[pacLink["RuledSurface4D"]], ":"},
+            "alphaTut[z_] := {Cos[z], Sin[z]};\nz0Param = 0.5 - 0.5 I;\nComplexParametricFunctionPlot[\n  alphaTut[z],\n  {z, -Pi - (Pi/2) * I, Pi + (Pi/2) * I},\n  PlotPoints -> {30, 14},\n  PlotStyle -> Directive[RGBColor[0.18, 0.55, 0.58], Opacity[0.72]],\n  \"ShowAxes\" -> True,\n  \"AxesLength\" -> 3,\n  \"RotationAngles\" -> {0.4, 0.2, 0.45, 0.1, 0, 0},\n  Epilog -> {\n    RuledSurface4D[alphaTut[z0Param] + (t + I * s) * alphaTut'[z0Param], {t, -0.8, 0.8}, {s, -0.8, 0.8}, PlotStyle -> Directive[RGBColor[0.92, 0.50, 0.16], Opacity[0.75]], Mesh -> 4],\n    Graphics3D[{Black, AbsolutePointSize[8], Point[alphaTut[z0Param]]}]\n  }\n]"
+          ]
+        }],
+
+        tutSection["6. Parametric Solids in 3D and 4D", {
+          tutText[{
+            "Change-of-variables theorems in multivariable calculus (triple integrals, Jacobians, and the Divergence Theorem) deform a parameter box ",
+            inlineF[RowBox[{RowBox[{"(", RowBox[{"u", ",", " ", "v", ",", " ", "w"}], ")"}], " \[Element] ", "\[DoubleStruckCapitalR]^3"}]],
+            " through a mapping ", inlineF[RowBox[{"F", ":", " ", "\[DoubleStruckCapitalR]^3", " -> ", "\[DoubleStruckCapitalR]^3"}]],
+            ". ", inlineF[pacLink["SolidPlot3D"]],
+            " renders one or more such deformed solids cleanly by drawing only the exterior boundary skin by default."
+          }],
+          tutExample[
+            "Compare the identity cube with a nonlinearly deformed solid in 3D:",
+            "SolidPlot3D[\n  {{u, v, w}, {u * v + 1.5, u + w, v + w}},\n  {u, -1, 1}, {v, -1, 1}, {w, -1, 1},\n  PlotPoints -> {{8, 8, 8}, {7, 7, 7}},\n  PlotStyle -> {Directive[RGBColor[0.85, 0.28, 0.25], Opacity[0.55]], Directive[RGBColor[0.24, 0.48, 0.80], Opacity[0.55]]},\n  Boxed -> False\n]"
+          ],
+          tutText[{
+            "To visualize a scalar field defined across a 3D volume—such as temperature or density ",
+            inlineF[RowBox[{"f", "[", RowBox[{"u", ",", " ", "v", ",", " ", "w"}], "] = ", RowBox[{SuperscriptBox["u", "2"], " + ", SuperscriptBox["v", "2"], " + ", SuperscriptBox["w", "2"]}]}]],
+            "—we append the output as a fourth coordinate ",
+            inlineF[RowBox[{"F", "[", RowBox[{"u", ",", " ", "v", ",", " ", "w"}], "] = ", RowBox[{"{", RowBox[{"u", ",", " ", "v", ",", " ", "w", ",", " ", RowBox[{"f", "[", RowBox[{"u", ",", " ", "v", ",", " ", "w"}], "]"}]}], "}"}]}]],
+            " and plot the resulting 4D hypersolid with ", inlineF[pacLink["SolidPlot4D"]],
+            ". Precomputing the 4D vertices and boundary topology once makes interactive rotation fast."
+          }],
+          tutExample[
+            {"Visualize the 4D paraboloid solid ", inlineF[RowBox[{"{", RowBox[{"u", ",", " ", "v", ",", " ", "w", ",", " ", RowBox[{SuperscriptBox["u", "2"], " + ", SuperscriptBox["v", "2"], " + ", SuperscriptBox["w", "2"]}]}], "}"}]], " with ", inlineF[pacLink["SolidPlot4D"]], ":"},
+            "SolidPlot4D[\n  {u, v, w, u^2 + v^2 + w^2},\n  {u, -1, 1}, {v, -1, 1}, {w, -1, 1},\n  PlotPoints -> {7, 7, 7},\n  PlotStyle -> Directive[RGBColor[0.32, 0.56, 0.78], Opacity[0.55]],\n  \"ShowAxes\" -> True,\n  \"AxesLength\" -> {2, 2, 2.2, 3.8},\n  \"RotationAngles\" -> {0.3, 0.2, 0.45, 0.15, 0, 0}\n]"
+          ]
+        }],
+
+        tutSection["7. Under the Hood: Mesh Construction Utilities", {
+          tutText[{
+            "Computer graphics renders smooth surfaces and solids by breaking them into tiny flat quadrilaterals (quads). Calc4D exposes its three low-level mesh builders so you can construct custom geometry directly:"
+          }],
+          tutText[{
+            "\[Bullet] ", inlineF[pacLink["MakeMesh"]],
+            " takes a 2D array of 3D points and returns a list of 4-vertex quads, automatically dropping any quad containing a non-finite value."
+          }],
+          tutText[{
+            "\[Bullet] ", inlineF[pacLink["MakePolygons"]],
+            " wraps each quad returned by ", inlineF[pacLink["MakeMesh"]], " in a ", inlineF[sysLink["Polygon"]], " primitive ready for ", inlineF[sysLink["Graphics3D"]], "."
+          }],
+          tutText[{
+            "\[Bullet] ", inlineF[pacLink["MakePolyhedrons"]],
+            " takes a 3D grid of 3D points and returns a single shared-vertex ", inlineF[sysLink["GraphicsComplex"]],
+            ". By default it emits only the exterior boundary faces—eliminating hidden internal faces that slow rendering and muddy translucent solids. Pass ",
+            inlineF[RowBox[{strBox["IncludeInteriorFaces"], " -> ", sysLink["True"]}]],
+            " when you intentionally want internal slice faces."
+          }],
+          tutExample[
+            {"Turn a 2D grid into quads with ", inlineF[pacLink["MakeMesh"]], " and render it with ", inlineF[pacLink["MakePolygons"]], ":"},
+            "saddleGrid = Table[{x, y, x * y}, {x, -1, 1, 0.25}, {y, -1, 1, 0.25}];\nLabeled[Graphics3D[{Directive[RGBColor[0.35, 0.62, 0.85], Opacity[0.85]], MakePolygons[saddleGrid]}, Lighting -> \"Neutral\", Boxed -> False], Row[{\"Quads: \", Length[MakeMesh[saddleGrid]]}]]"
+          ],
+          tutExample[
+            {"Compare vertex and face counts in ", inlineF[pacLink["MakePolyhedrons"]], " for a 10\[Times]10\[Times]10 solid grid (exterior boundary only vs. with unique interior slices):"},
+            "cubeGrid = Table[{u, v, w}, {u, 10}, {v, 10}, {w, 10}];\nextGC = MakePolyhedrons[cubeGrid];\nintGC = MakePolyhedrons[cubeGrid, \"IncludeInteriorFaces\" -> True];\n<|\"Vertices\" -> Length[First[extGC]], \"ExteriorFaces\" -> Length[extGC[[2, 1]]], \"WithInteriorFaces\" -> Length[intGC[[2, 1]]]|>"
+          ]
+        }],
+
+        Cell[CellGroupData[{
+          Cell["More About", "TutorialMoreAboutSection", CellID -> nextID[]],
+          Cell[
+            TextData[
+              ButtonBox[
+                "Calc4D: 4D Visualization of Mappings",
+                BaseStyle -> "Link",
+                ButtonData -> "paclet:ArnoudBuzing/Calc4D/guide/Calc4D"
+              ]
+            ],
+            "TutorialMoreAbout",
+            CellID -> nextID[]
+          ]
+        }, Open]],
+
+        Cell[CellGroupData[{
+          Cell["Related Links & Citation", "TutorialRelatedLinksSection", CellID -> nextID[]],
+          Cell[
+            TextData[ButtonBox[
+              "Original Calc4D-Mathematica Repository (Robert Ipanaqu\[EAcute]-Chero)",
+              BaseStyle -> "Hyperlink",
+              ButtonData -> {URL["https://github.com/robertipanaque/Calc4D-Mathematica"], None},
+              ButtonNote -> "https://github.com/robertipanaque/Calc4D-Mathematica"
+            ]],
+            "TutorialRelatedLinks",
+            CellID -> nextID[]
+          ],
+          Cell[
+            TextData[ButtonBox[
+              "Calc4D Paclet Fork (Arnoud Buzing)",
+              BaseStyle -> "Hyperlink",
+              ButtonData -> {URL["https://github.com/arnoudbuzing/Calc4D"], None},
+              ButtonNote -> "https://github.com/arnoudbuzing/Calc4D"
+            ]],
+            "TutorialRelatedLinks",
+            CellID -> nextID[]
+          ],
+          Cell[
+            "If you use this package, please cite: Ipanaqu\[EAcute]-Chero, R., Velezmoro-Le\[OAcute]n, R., Correa-Erazo, S. B., Jim\[EAcute]nez-Vilcherrez, J. K., Navarro-Garrido, A. F. (2026). Calc4D: A Mathematica package for interactive 4D visualization of limits, derivatives and integrals for mappings. SoftwareX.",
+            "TutorialRelatedLinks",
+            CellID -> nextID[]
+          ]
+        }, Open]]
+      }, Open]
+    ]
+  },
+  StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, "TechNotePageStylesExt.nb", CharacterEncoding -> "UTF-8"],
+  WindowTitle -> tutTitle,
+  TaggingRules -> <|
+    "Metadata" -> <|
+      "title" -> tutTitle,
+      "uri" -> tutURI,
+      "context" -> "ArnoudBuzing`Calc4D`",
+      "paclet" -> "ArnoudBuzing/Calc4D",
+      "type" -> "Tutorial"
+    |>
+  |>
+];
+
+tutPath = FileNameJoin[{tutDir, "Visualizing4DCalculusWithCalc4D.nb"}];
+Export[tutPath, tutNB, "NB"];
+Print["Wrote ", tutPath];
+Print["Documentation generation complete: ", Length[symbolSpecs], " symbol pages + 1 guide page + 1 tutorial page."];
