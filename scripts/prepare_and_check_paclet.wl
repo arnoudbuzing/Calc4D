@@ -154,10 +154,47 @@ nb = patchGroup[nb, "Keywords", Map[
   }
 ]];
 
+(* Patch Source/Reference Citation *)
+nb = patchGroup[nb, "Source/Reference Citation", {
+  Cell[
+    "Ipanaqu\[EAcute]-Chero, R., Velezmoro-Le\[OAcute]n, R., Correa-Erazo, S. B., Jim\[EAcute]nez-Vilcherrez, J. K., Navarro-Garrido, A. F. (2026). Calc4D: A Mathematica package for interactive 4D visualization of limits, derivatives and integrals for mappings. SoftwareX.",
+    "Item",
+    CellID -> nextCID[]
+  ],
+  Cell[
+    TextData[{
+      "Original Calc4D-Mathematica repository: ",
+      ButtonBox[
+        "https://github.com/robertipanaque/Calc4D-Mathematica",
+        BaseStyle -> "Hyperlink",
+        ButtonData -> {URL["https://github.com/robertipanaque/Calc4D-Mathematica"], None},
+        ButtonNote -> "https://github.com/robertipanaque/Calc4D-Mathematica"
+      ]
+    }],
+    "Item",
+    CellID -> nextCID[]
+  ]
+}];
+
 (* Patch Links *)
 nb = patchGroup[nb, "Links", {
   Cell[
-    TextData[ButtonBox["Calc4D GitHub repository", BaseStyle -> "Hyperlink", ButtonData -> {URL["https://github.com/arnoudbuzing/Calc4D"], None}, ButtonNote -> "https://github.com/arnoudbuzing/Calc4D"]],
+    TextData[ButtonBox[
+      "Original Calc4D-Mathematica repository (Robert Ipanaqu\[EAcute]-Chero)",
+      BaseStyle -> "Hyperlink",
+      ButtonData -> {URL["https://github.com/robertipanaque/Calc4D-Mathematica"], None},
+      ButtonNote -> "https://github.com/robertipanaque/Calc4D-Mathematica"
+    ]],
+    "Item",
+    CellID -> nextCID[]
+  ],
+  Cell[
+    TextData[ButtonBox[
+      "Calc4D paclet repository (Arnoud Buzing fork)",
+      BaseStyle -> "Hyperlink",
+      ButtonData -> {URL["https://github.com/arnoudbuzing/Calc4D"], None},
+      ButtonNote -> "https://github.com/arnoudbuzing/Calc4D"
+    ]],
     "Item",
     CellID -> nextCID[]
   ]
@@ -226,6 +263,12 @@ If[AssociationQ[scraped],
   Do[
     Print["  ", k, " -> ", Short[scraped[k], 1]],
     {k, {"Name", "Version", "Description", "MainGuidePage", "Categories", "Keywords", "LongDescription", "Details", "ExternalLinks", "HeroImage"}}
+  ];
+  Module[{extraKeys = Select[Keys[scraped], StringMatchQ[#, "*Citation*" | "*Reference*" | "*Source*", IgnoreCase -> True] &]},
+    If[extraKeys =!= {},
+      Print["  -- Citation/Source/Reference keys --"];
+      Do[Print["  ", k, " -> ", Short[scraped[k], 2]], {k, extraKeys}]
+    ]
   ],
   Print["Scraped result: ", Short[scraped, 2]]
 ];
@@ -243,3 +286,6 @@ checkRes = Quiet[
   {General::shdw}
 ];
 Print[ExportString[checkRes, "RawJSON", "Compact" -> False]];
+
+(* Clean up any stray .paclet file written to Directory[] by CheckPaclet/ScrapeResource *)
+Do[DeleteFile[f], {f, FileNames["ArnoudBuzing__Calc4D-*.paclet", Directory[]]}];

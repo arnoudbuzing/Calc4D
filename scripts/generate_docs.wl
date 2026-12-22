@@ -631,6 +631,39 @@ guideNB = Notebook[
           guideEntry["MakeMesh", "convert a 2D point grid into finite quadrilateral lists"],
           guideEntry["MakePolygons", "convert a 2D point grid into Polygon primitives"],
           guideEntry["MakePolyhedrons", "convert a 3D point grid into a shared-vertex GraphicsComplex solid mesh"]
+        }, Open]],
+
+        Cell[CellGroupData[{
+          Cell["Citation", "GuideFunctionsSection", CellID -> nextID[]],
+          Cell[
+            "If you use this package, please cite: Ipanaqu\[EAcute]-Chero, R., Velezmoro-Le\[OAcute]n, R., Correa-Erazo, S. B., Jim\[EAcute]nez-Vilcherrez, J. K., Navarro-Garrido, A. F. (2026). Calc4D: A Mathematica package for interactive 4D visualization of limits, derivatives and integrals for mappings. SoftwareX.",
+            "GuideText",
+            CellID -> nextID[]
+          ]
+        }, Open]],
+
+        Cell[CellGroupData[{
+          Cell["Related Links", "GuideRelatedLinksSection", CellID -> nextID[]],
+          Cell[
+            TextData[ButtonBox[
+              "Original Calc4D-Mathematica Repository (GitHub)",
+              BaseStyle -> "Hyperlink",
+              ButtonData -> {URL["https://github.com/robertipanaque/Calc4D-Mathematica"], None},
+              ButtonNote -> "https://github.com/robertipanaque/Calc4D-Mathematica"
+            ]],
+            "GuideRelatedLinks",
+            CellID -> nextID[]
+          ],
+          Cell[
+            TextData[ButtonBox[
+              "Calc4D Paclet Fork (GitHub)",
+              BaseStyle -> "Hyperlink",
+              ButtonData -> {URL["https://github.com/arnoudbuzing/Calc4D"], None},
+              ButtonNote -> "https://github.com/arnoudbuzing/Calc4D"
+            ]],
+            "GuideRelatedLinks",
+            CellID -> nextID[]
+          ]
         }, Open]]
       }, Open]
     ]

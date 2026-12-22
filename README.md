@@ -136,7 +136,7 @@ MIT License. See [LICENSE](LICENSE) for details.
 
 ## Authors & Citation
 
-This paclet packages, fixes, tests, and documents the original **Calc4D** Mathematica package by:
+This paclet packages, fixes, tests, and documents the original **Calc4D** Mathematica package ([https://github.com/robertipanaque/Calc4D-Mathematica](https://github.com/robertipanaque/Calc4D-Mathematica)) by:
 
 - Robert Ipanaqué-Chero (ORCID: 0000-0002-3873-6780)
 - Ricardo Velezmoro-León (ORCID: 0000-0002-2582-8264)
